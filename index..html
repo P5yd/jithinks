@@ -1,0 +1,1514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Complete Science of Sleep</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0f0e17;
+    --paper: #f5f0e8;
+    --cream: #ede8d8;
+    --deep-navy: #0a0e2a;
+    --midnight: #111827;
+    --star-blue: #4a6fa5;
+    --moon-gold: #c9a84c;
+    --dream-purple: #6b4f8c;
+    --soft-lavender: #b8a9d9;
+    --sleep-teal: #2d6a6a;
+    --rem-red: #8b2635;
+    --accent: #c9a84c;
+    --body-font: 'Source Serif 4', Georgia, serif;
+    --display-font: 'Playfair Display', serif;
+    --mono-font: 'Space Mono', monospace;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--deep-navy);
+    color: var(--paper);
+    font-family: var(--body-font);
+    font-size: 17px;
+    line-height: 1.8;
+    overflow-x: hidden;
+  }
+
+  /* Star field background */
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: 
+      radial-gradient(ellipse at 20% 50%, rgba(74,111,165,0.15) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 20%, rgba(107,79,140,0.12) 0%, transparent 50%),
+      radial-gradient(ellipse at 50% 90%, rgba(45,106,106,0.1) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* COVER PAGE */
+  .cover {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 4rem 2rem;
+    position: relative;
+    z-index: 1;
+    border-bottom: 1px solid rgba(201,168,76,0.3);
+  }
+
+  .cover-eyebrow {
+    font-family: var(--mono-font);
+    font-size: 0.7rem;
+    letter-spacing: 0.4em;
+    color: var(--moon-gold);
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+    opacity: 0.8;
+  }
+
+  .cover-title {
+    font-family: var(--display-font);
+    font-size: clamp(3rem, 8vw, 7rem);
+    font-weight: 900;
+    line-height: 1.0;
+    color: var(--paper);
+    text-shadow: 0 0 60px rgba(201,168,76,0.3);
+    margin-bottom: 1.5rem;
+  }
+
+  .cover-title em {
+    font-style: italic;
+    color: var(--moon-gold);
+  }
+
+  .cover-subtitle {
+    font-family: var(--body-font);
+    font-size: 1.2rem;
+    font-weight: 300;
+    color: var(--soft-lavender);
+    max-width: 560px;
+    margin: 0 auto 3rem;
+    font-style: italic;
+  }
+
+  .moon-icon {
+    font-size: 5rem;
+    margin-bottom: 2rem;
+    animation: moonFloat 6s ease-in-out infinite;
+    display: block;
+  }
+
+  @keyframes moonFloat {
+    0%, 100% { transform: translateY(0) rotate(-5deg); }
+    50% { transform: translateY(-15px) rotate(5deg); }
+  }
+
+  .cover-toc {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    max-width: 900px;
+    margin: 3rem auto 0;
+  }
+
+  .toc-item {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 8px;
+    padding: 1rem 1.2rem;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-align: left;
+  }
+
+  .toc-item:hover {
+    background: rgba(201,168,76,0.1);
+    border-color: rgba(201,168,76,0.5);
+    transform: translateY(-2px);
+  }
+
+  .toc-num {
+    font-family: var(--mono-font);
+    font-size: 0.65rem;
+    color: var(--moon-gold);
+    letter-spacing: 0.2em;
+    display: block;
+    margin-bottom: 0.3rem;
+  }
+
+  .toc-title {
+    font-family: var(--display-font);
+    font-size: 0.95rem;
+    color: var(--paper);
+    font-weight: 700;
+  }
+
+  /* CHAPTERS */
+  .chapter {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 5rem 2rem;
+    position: relative;
+    z-index: 1;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+  }
+
+  .chapter-header {
+    margin-bottom: 3rem;
+  }
+
+  .chapter-number {
+    font-family: var(--mono-font);
+    font-size: 0.65rem;
+    letter-spacing: 0.4em;
+    color: var(--moon-gold);
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 1rem;
+  }
+
+  .chapter-title {
+    font-family: var(--display-font);
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 900;
+    line-height: 1.1;
+    color: var(--paper);
+    margin-bottom: 1rem;
+  }
+
+  .chapter-title em {
+    font-style: italic;
+    color: var(--moon-gold);
+  }
+
+  .chapter-lead {
+    font-size: 1.15rem;
+    font-style: italic;
+    color: var(--soft-lavender);
+    font-weight: 300;
+    border-left: 3px solid var(--moon-gold);
+    padding-left: 1.5rem;
+    margin-top: 1.5rem;
+  }
+
+  /* CONTENT ELEMENTS */
+  .chapter p {
+    margin-bottom: 1.4rem;
+    color: rgba(245,240,232,0.88);
+    font-weight: 300;
+  }
+
+  .chapter h3 {
+    font-family: var(--display-font);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--paper);
+    margin: 2.5rem 0 1rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 1px solid rgba(201,168,76,0.25);
+  }
+
+  .chapter h4 {
+    font-family: var(--display-font);
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--moon-gold);
+    margin: 2rem 0 0.7rem;
+    font-style: italic;
+  }
+
+  /* CALLOUT BOXES */
+  .callout {
+    background: rgba(74,111,165,0.12);
+    border: 1px solid rgba(74,111,165,0.35);
+    border-left: 4px solid var(--star-blue);
+    border-radius: 0 8px 8px 0;
+    padding: 1.5rem 1.8rem;
+    margin: 2rem 0;
+  }
+
+  .callout.gold {
+    background: rgba(201,168,76,0.08);
+    border-color: rgba(201,168,76,0.3);
+    border-left-color: var(--moon-gold);
+  }
+
+  .callout.purple {
+    background: rgba(107,79,140,0.12);
+    border-color: rgba(107,79,140,0.35);
+    border-left-color: var(--dream-purple);
+  }
+
+  .callout.red {
+    background: rgba(139,38,53,0.1);
+    border-color: rgba(139,38,53,0.3);
+    border-left-color: var(--rem-red);
+  }
+
+  .callout.teal {
+    background: rgba(45,106,106,0.12);
+    border-color: rgba(45,106,106,0.35);
+    border-left-color: var(--sleep-teal);
+  }
+
+  .callout-label {
+    font-family: var(--mono-font);
+    font-size: 0.6rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--moon-gold);
+    display: block;
+    margin-bottom: 0.6rem;
+  }
+
+  .callout p { margin-bottom: 0.5rem; }
+  .callout p:last-child { margin-bottom: 0; }
+
+  /* DATA TABLES */
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 2rem 0;
+    font-size: 0.9rem;
+  }
+
+  .data-table th {
+    background: rgba(201,168,76,0.15);
+    color: var(--moon-gold);
+    font-family: var(--mono-font);
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 0.8rem 1rem;
+    text-align: left;
+    border-bottom: 1px solid rgba(201,168,76,0.3);
+  }
+
+  .data-table td {
+    padding: 0.7rem 1rem;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    color: rgba(245,240,232,0.82);
+  }
+
+  .data-table tr:hover td {
+    background: rgba(255,255,255,0.03);
+  }
+
+  /* STAGE VISUALIZATION */
+  .sleep-stages {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    margin: 2rem 0;
+  }
+
+  .stage-bar {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .stage-label {
+    font-family: var(--mono-font);
+    font-size: 0.7rem;
+    min-width: 70px;
+    color: var(--soft-lavender);
+    letter-spacing: 0.05em;
+  }
+
+  .stage-track {
+    flex: 1;
+    height: 28px;
+    border-radius: 4px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .stage-fill {
+    height: 100%;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    padding-left: 0.8rem;
+    font-family: var(--mono-font);
+    font-size: 0.65rem;
+    color: rgba(255,255,255,0.7);
+    animation: fillIn 1.5s ease-out forwards;
+    transform-origin: left;
+  }
+
+  @keyframes fillIn {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+
+  /* CYCLE TIMELINE */
+  .cycle-visual {
+    background: rgba(0,0,0,0.3);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin: 2rem 0;
+    overflow-x: auto;
+  }
+
+  .cycle-title {
+    font-family: var(--mono-font);
+    font-size: 0.65rem;
+    color: var(--moon-gold);
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+
+  .cycle-timeline {
+    display: flex;
+    align-items: flex-end;
+    gap: 3px;
+    height: 100px;
+    min-width: 600px;
+  }
+
+  .cycle-block {
+    flex: 1;
+    border-radius: 3px 3px 0 0;
+    transition: opacity 0.3s;
+    position: relative;
+  }
+
+  .cycle-block:hover { opacity: 0.8; cursor: default; }
+
+  .cycle-legend {
+    display: flex;
+    gap: 1.5rem;
+    margin-top: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.75rem;
+    color: rgba(245,240,232,0.7);
+  }
+
+  .legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+  }
+
+  /* FACT CARDS */
+  .fact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin: 2rem 0;
+  }
+
+  .fact-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 10px;
+    padding: 1.2rem;
+    transition: all 0.3s;
+  }
+
+  .fact-card:hover {
+    background: rgba(255,255,255,0.07);
+    transform: translateY(-3px);
+  }
+
+  .fact-card .number {
+    font-family: var(--display-font);
+    font-size: 2.2rem;
+    font-weight: 900;
+    color: var(--moon-gold);
+    line-height: 1;
+  }
+
+  .fact-card .unit {
+    font-family: var(--mono-font);
+    font-size: 0.65rem;
+    color: var(--soft-lavender);
+    letter-spacing: 0.1em;
+    margin-top: 0.2rem;
+  }
+
+  .fact-card .desc {
+    font-size: 0.85rem;
+    color: rgba(245,240,232,0.7);
+    margin-top: 0.5rem;
+  }
+
+  /* DIVIDER */
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 2.5rem 0;
+    opacity: 0.3;
+  }
+
+  .divider::before, .divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--moon-gold);
+  }
+
+  .divider span {
+    font-family: var(--mono-font);
+    font-size: 0.7rem;
+    color: var(--moon-gold);
+    letter-spacing: 0.3em;
+  }
+
+  /* QUOTE BLOCKS */
+  .pull-quote {
+    font-family: var(--display-font);
+    font-size: 1.4rem;
+    font-style: italic;
+    color: var(--soft-lavender);
+    text-align: center;
+    padding: 2rem 2rem;
+    margin: 2.5rem 0;
+    border-top: 1px solid rgba(201,168,76,0.3);
+    border-bottom: 1px solid rgba(201,168,76,0.3);
+    line-height: 1.5;
+  }
+
+  /* HIGHLIGHT TEXT */
+  strong {
+    color: var(--paper);
+    font-weight: 600;
+  }
+
+  .highlight {
+    background: rgba(201,168,76,0.15);
+    color: var(--moon-gold);
+    padding: 0.1em 0.3em;
+    border-radius: 3px;
+    font-family: var(--mono-font);
+    font-size: 0.85em;
+  }
+
+  /* NAV */
+  .nav-bar {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(10,14,42,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+    padding: 0.8rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transform: translateY(-100%);
+    transition: transform 0.4s;
+  }
+
+  .nav-bar.visible { transform: translateY(0); }
+
+  .nav-brand {
+    font-family: var(--mono-font);
+    font-size: 0.65rem;
+    color: var(--moon-gold);
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+  }
+
+  .nav-chapters {
+    display: flex;
+    gap: 0.5rem;
+    overflow-x: auto;
+  }
+
+  .nav-ch {
+    font-family: var(--mono-font);
+    font-size: 0.6rem;
+    color: rgba(245,240,232,0.5);
+    padding: 0.3rem 0.6rem;
+    border-radius: 4px;
+    cursor: pointer;
+    white-space: nowrap;
+    border: 1px solid transparent;
+    transition: all 0.2s;
+    background: none;
+    letter-spacing: 0.05em;
+  }
+
+  .nav-ch:hover {
+    color: var(--moon-gold);
+    border-color: rgba(201,168,76,0.3);
+  }
+
+  /* SCROLL PROGRESS */
+  .progress-bar {
+    position: fixed;
+    top: 0; left: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--star-blue), var(--dream-purple), var(--moon-gold));
+    z-index: 200;
+    transition: width 0.1s;
+  }
+
+  /* FOOTER */
+  .footer {
+    text-align: center;
+    padding: 4rem 2rem;
+    position: relative;
+    z-index: 1;
+    color: rgba(245,240,232,0.35);
+    font-size: 0.8rem;
+    font-family: var(--mono-font);
+    letter-spacing: 0.1em;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+
+  /* LIST STYLES */
+  .chapter ul, .chapter ol {
+    padding-left: 1.5rem;
+    margin-bottom: 1.4rem;
+  }
+
+  .chapter li {
+    color: rgba(245,240,232,0.82);
+    margin-bottom: 0.5rem;
+    font-weight: 300;
+  }
+
+  .chapter ul li::marker { color: var(--moon-gold); }
+  .chapter ol li::marker { color: var(--moon-gold); font-family: var(--mono-font); font-size: 0.85em; }
+
+  /* RESPONSIVE */
+  @media (max-width: 600px) {
+    .chapter { padding: 3rem 1.2rem; }
+    .cover { padding: 3rem 1.2rem; }
+    .fact-grid { grid-template-columns: repeat(2, 1fr); }
+    .cover-toc { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  /* CHAPTER SEPARATORS */
+  .chapter-sep {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(201,168,76,0.4), transparent);
+    margin: 0;
+  }
+
+  /* ANIMATED ENTRY */
+  .chapter {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .chapter.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* REM/NREM indicator pills */
+  .stage-pill {
+    display: inline-block;
+    padding: 0.15em 0.7em;
+    border-radius: 999px;
+    font-family: var(--mono-font);
+    font-size: 0.7em;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    vertical-align: middle;
+    margin: 0 0.2em;
+  }
+  .pill-n1 { background: rgba(74,111,165,0.25); color: #7aaddf; border: 1px solid rgba(74,111,165,0.4); }
+  .pill-n2 { background: rgba(45,106,106,0.25); color: #7adbd9; border: 1px solid rgba(45,106,106,0.4); }
+  .pill-n3 { background: rgba(107,79,140,0.25); color: #c4a8e8; border: 1px solid rgba(107,79,140,0.4); }
+  .pill-rem { background: rgba(139,38,53,0.25); color: #e88a97; border: 1px solid rgba(139,38,53,0.4); }
+  .pill-wake { background: rgba(201,168,76,0.2); color: var(--moon-gold); border: 1px solid rgba(201,168,76,0.3); }
+
+  a { color: var(--soft-lavender); }
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="progressBar"></div>
+
+<nav class="nav-bar" id="navBar">
+  <div class="nav-brand">◐ Sleep Science</div>
+  <div class="nav-chapters">
+    <button class="nav-ch" onclick="scrollTo('ch1')">I. History</button>
+    <button class="nav-ch" onclick="scrollTo('ch2')">II. What is Sleep</button>
+    <button class="nav-ch" onclick="scrollTo('ch3')">III. Architecture</button>
+    <button class="nav-ch" onclick="scrollTo('ch4')">IV. Circadian</button>
+    <button class="nav-ch" onclick="scrollTo('ch5')">V. Neuroscience</button>
+    <button class="nav-ch" onclick="scrollTo('ch6')">VI. Dreams & REM</button>
+    <button class="nav-ch" onclick="scrollTo('ch7')">VII. Functions</button>
+    <button class="nav-ch" onclick="scrollTo('ch8')">VIII. Deprivation</button>
+    <button class="nav-ch" onclick="scrollTo('ch9')">IX. Disorders</button>
+    <button class="nav-ch" onclick="scrollTo('ch10')">X. Lifespan</button>
+    <button class="nav-ch" onclick="scrollTo('ch11')">XI. Optimization</button>
+    <button class="nav-ch" onclick="scrollTo('ch12')">XII. Frontiers</button>
+  </div>
+</nav>
+
+<!-- COVER -->
+<div class="cover">
+  <span class="moon-icon">◐</span>
+  <div class="cover-eyebrow">A Complete Neuroscience Encyclopedia</div>
+  <h1 class="cover-title">The Complete<br><em>Science of Sleep</em></h1>
+  <p class="cover-subtitle">Everything humanity has ever discovered about one of nature's most mysterious and vital phenomena — from ancient philosophy to cutting-edge neuroscience.</p>
+  <div style="font-family: var(--mono-font); font-size: 0.65rem; color: rgba(201,168,76,0.6); letter-spacing: 0.3em;">12 CHAPTERS · COMPREHENSIVE EDITION</div>
+  <div class="cover-toc">
+    <div class="toc-item" onclick="scrollTo('ch1')"><span class="toc-num">CH. 01</span><span class="toc-title">History of Sleep Science</span></div>
+    <div class="toc-item" onclick="scrollTo('ch2')"><span class="toc-num">CH. 02</span><span class="toc-title">What Is Sleep?</span></div>
+    <div class="toc-item" onclick="scrollTo('ch3')"><span class="toc-num">CH. 03</span><span class="toc-title">Sleep Architecture</span></div>
+    <div class="toc-item" onclick="scrollTo('ch4')"><span class="toc-num">CH. 04</span><span class="toc-title">Circadian Biology</span></div>
+    <div class="toc-item" onclick="scrollTo('ch5')"><span class="toc-num">CH. 05</span><span class="toc-title">Neuroscience of Sleep</span></div>
+    <div class="toc-item" onclick="scrollTo('ch6')"><span class="toc-num">CH. 06</span><span class="toc-title">Dreams & REM Biology</span></div>
+    <div class="toc-item" onclick="scrollTo('ch7')"><span class="toc-num">CH. 07</span><span class="toc-title">Functions of Sleep</span></div>
+    <div class="toc-item" onclick="scrollTo('ch8')"><span class="toc-num">CH. 08</span><span class="toc-title">Sleep Deprivation</span></div>
+    <div class="toc-item" onclick="scrollTo('ch9')"><span class="toc-num">CH. 09</span><span class="toc-title">Sleep Disorders</span></div>
+    <div class="toc-item" onclick="scrollTo('ch10')"><span class="toc-num">CH. 10</span><span class="toc-title">Sleep Across the Lifespan</span></div>
+    <div class="toc-item" onclick="scrollTo('ch11')"><span class="toc-num">CH. 11</span><span class="toc-title">Sleep Optimization</span></div>
+    <div class="toc-item" onclick="scrollTo('ch12')"><span class="toc-num">CH. 12</span><span class="toc-title">Frontiers & Future</span></div>
+  </div>
+</div>
+
+<div class="chapter-sep"></div>
+
+<!-- CHAPTER 1: HISTORY -->
+<div class="chapter" id="ch1">
+  <div class="chapter-header">
+    <span class="chapter-number">CHAPTER ONE</span>
+    <h2 class="chapter-title">A History of <em>Sleep Science</em></h2>
+    <p class="chapter-lead">"For millennia, humans slept without understanding why — yet always sensing that sleep held the key to something vast and essential."</p>
+  </div>
+
+  <h3>Ancient Interpretations</h3>
+  <p>Sleep has fascinated humanity since the dawn of recorded thought. In ancient Egypt, sleep was considered a minor form of death — a daily passage to the realm of the god Sokar. The Egyptians built "sleep temples" (incubation temples) where priests and priestesses would sleep to receive divine messages and medical cures.</p>
+
+  <p>Ancient Greeks attributed sleep to the god <strong>Hypnos</strong> (Roman: Somnus), son of Nyx (Night) and twin brother to Thanatos (Death). Hypnos lived in the underworld near the river Lethe, whose waters brought forgetfulness. The Greek word for sleep — "hypnos" — gives us our modern word hypnosis. <strong>Morpheus</strong>, son of Hypnos, was the god of dreams, shaping the forms and images that appeared during sleep.</p>
+
+  <p>Aristotle (384–322 BCE) wrote one of the earliest systematic treatises on sleep, <em>On Sleep and Sleeplessness</em>. He proposed that the heart (which he believed was the seat of consciousness) cooled during sleep, and that vapors rising from digested food caused the heaviness of sleep. Though wrong in mechanism, he astutely noted that sleep was restorative and that it occupied roughly one-third of life.</p>
+
+  <div class="callout gold">
+    <span class="callout-label">Historical Milestone</span>
+    <p><strong>Galen of Pergamon (129–200 CE)</strong> proposed that sleep occurred when "vital spirits" withdrew from the brain into the body's interior. He was the first to link sleep with the brain rather than the heart — a crucial early step toward modern neuroscience.</p>
+  </div>
+
+  <h3>Medieval and Renaissance Periods</h3>
+  <p>Medieval Europeans largely adopted Galenic medicine. Sleep was understood through humoral theory — dominated by phlegm at night, which produced the cool, moist qualities believed to characterize sleep. Islamic physicians, particularly <strong>Avicenna (Ibn Sina)</strong> in his <em>Canon of Medicine</em> (1025 CE), provided the most sophisticated pre-modern account, describing sleep as a retreat of "pneuma" (vital spirit) to the core organs, and recognizing that excessive or insufficient sleep harmed health.</p>
+
+  <p>The Renaissance saw the first anatomical studies of the brain that would eventually connect sleep to neural structures. Andreas Vesalius (1543) provided detailed brain anatomy, and later Thomas Willis (1664) in <em>Cerebri Anatome</em> drew the brainstem structures that we now know as critical to sleep regulation.</p>
+
+  <h3>The Birth of Scientific Sleep Research</h3>
+  <p>The 19th century brought sleep into the realm of measurable science. In the 1800s, German scientists began systematic observations of sleep behavior. <strong>Ernst Kohlschütter</strong> (1862) published the first quantitative study of sleep depth, showing it was deepest in the early hours and lighter toward morning — the first empirical hypnogram.</p>
+
+  <p>The pivotal breakthrough came on October 28, 1924, when German psychiatrist <strong>Hans Berger</strong> recorded the first human electroencephalogram (EEG) — electrical activity of the brain captured through scalp electrodes. This invention gave researchers their first window into the sleeping brain. By 1937, Berger had identified distinctly different EEG patterns during wakefulness and sleep.</p>
+
+  <div class="callout">
+    <span class="callout-label">Landmark Discovery</span>
+    <p><strong>1928 – Hans Berger</strong> publishes the first EEG recordings, showing the brain is electrically active even during sleep. He describes alpha waves (8–13 Hz) during relaxed wakefulness — still named after him. This single invention transforms sleep from a philosophical puzzle into a measurable physiological process.</p>
+  </div>
+
+  <h3>The Discovery of REM Sleep</h3>
+  <p>The next giant leap came in 1953 at the University of Chicago. <strong>Eugene Aserinsky</strong>, a graduate student under Nathaniel Kleitman, was monitoring his sleeping son with an EEG when he noticed periods of rapid, darting eye movements accompanied by an activated, almost wake-like brain pattern. He called these "rapid eye movements" — REM sleep was discovered.</p>
+
+  <p>Aserinsky and Kleitman published their landmark paper in <em>Science</em> in 1953, showing that REM occurred cyclically through the night and was associated with vivid dreaming. This overturned millennia of assumptions about sleep as a uniform, passive state. Sleep was revealed to be a complex, actively regulated process with multiple distinct stages.</p>
+
+  <p><strong>William Dement</strong>, another student of Kleitman's, spent the 1950s–1990s systematically mapping REM and non-REM architecture, founding the first dedicated sleep laboratory at Stanford University in 1970 and essentially establishing sleep medicine as a clinical discipline. He coined the term "sleep debt."</p>
+
+  <h3>Key Historical Timeline</h3>
+  <table class="data-table">
+    <tr><th>Year</th><th>Researcher</th><th>Discovery</th></tr>
+    <tr><td>1862</td><td>Kohlschütter</td><td>Sleep depth varies across the night (first hypnogram)</td></tr>
+    <tr><td>1924</td><td>Hans Berger</td><td>First human EEG recording</td></tr>
+    <tr><td>1937</td><td>Loomis et al.</td><td>Described first sleep stages (A–E) using EEG</td></tr>
+    <tr><td>1953</td><td>Aserinsky & Kleitman</td><td>Discovery of REM sleep</td></tr>
+    <tr><td>1957</td><td>Dement & Kleitman</td><td>Described the 90-minute sleep cycle; linked REM to dreams</td></tr>
+    <tr><td>1960s</td><td>Michel Jouvet</td><td>Identified brainstem as controller of REM (cats)</td></tr>
+    <tr><td>1970</td><td>Stanford Sleep Lab</td><td>First dedicated clinical sleep laboratory opened</td></tr>
+    <tr><td>1972</td><td>Rechtschaffen & Kales</td><td>Published standardized sleep scoring manual</td></tr>
+    <tr><td>1984</td><td>Carskadon & Dement</td><td>Described multiple sleep latency test; adolescent sleep delay</td></tr>
+    <tr><td>1998</td><td>Hall, Rosbash, Young</td><td>Clocked genes — molecular basis of circadian rhythms (Nobel 2017)</td></tr>
+    <tr><td>2013</td><td>Nedergaard et al.</td><td>Glymphatic system discovered — brain waste clearance during sleep</td></tr>
+    <tr><td>2019</td><td>Xie, Bhatt, Bhatt</td><td>Confirmed glymphatic function increases 2x during NREM sleep</td></tr>
+  </table>
+</div>
+
+<div class="chapter-sep"></div>
+
+<!-- CHAPTER 2 -->
+<div class="chapter" id="ch2">
+  <div class="chapter-header">
+    <span class="chapter-number">CHAPTER TWO</span>
+    <h2 class="chapter-title">What <em>Is Sleep?</em></h2>
+    <p class="chapter-lead">"Sleep is not the absence of wakefulness — it is an entirely different mode of existence, actively constructed by the brain."</p>
+  </div>
+
+  <h3>Defining Sleep Scientifically</h3>
+  <p>Sleep is defined by five core criteria, distinguishing it from coma, anesthesia, and death:</p>
+  <ol>
+    <li><strong>Reversibility</strong> — the organism can be awakened by sufficient stimulation</li>
+    <li><strong>Reduced responsiveness</strong> — perceptual thresholds are elevated compared to wakefulness</li>
+    <li><strong>Characteristic posture</strong> — species-typical rest position that conserves energy</li>
+    <li><strong>Behavioral quiescence</strong> — reduced movement and activity</li>
+    <li><strong>Homeostatic regulation</strong> — the longer sleep is deprived, the stronger the drive to sleep becomes</li>
+  </ol>
+
+  <p>From a neuroscientific perspective, sleep involves a dramatic reorganization of brain activity. The brain does not "shut down" — global cerebral glucose consumption decreases only about <strong>11% during NREM sleep</strong> and actually approaches waking levels during REM. What changes is the <em>pattern</em> of activity: local networks deactivate, the thalamic "gate" closes to sensory input, and the brain shifts from processing external information to internal consolidation and maintenance.</p>
+
+  <div class="callout gold">
+    <span class="callout-label">Key Concept</span>
+    <p><strong>Sleep is not passive.</strong> The brain consumes roughly 20% of the body's energy at rest — and sleep does not dramatically reduce this. During REM sleep, brain metabolic activity nearly matches wakefulness. What changes is not energy use, but the direction of information processing.</p>
+  </div>
+
+  <h3>The Two-Process Model of Sleep Regulation</h3>
+  <p>The most influential model of sleep regulation was proposed by <strong>Alexander Borbély</strong> in 1982 and refined with colleagues over subsequent decades. It describes sleep as governed by two interacting processes:</p>
+
+  <h4>Process S — Sleep Homeostasis ("Sleep Pressure")</h4>
+  <p>Process S represents the accumulation of <strong>adenosine</strong> and other sleep-promoting substances in the brain during wakefulness. The longer you stay awake, the more adenosine builds up in the basal forebrain, the stronger the subjective and physiological drive to sleep becomes. This is why sleep deprivation creates intensifying sleepiness. Adenosine is the primary molecular signal of Process S — crucially, caffeine works by blocking adenosine receptors, temporarily masking (but not eliminating) sleepiness.</p>
+
+  <p>During sleep, particularly deep slow-wave sleep (NREM Stage 3), adenosine is cleared from the brain. This is why you feel refreshed after adequate sleep — the molecular "debt" has been repaid.</p>
+
+  <h4>Process C — Circadian Drive</h4>
+  <p>Process C is the 24-hour biological clock housed in the <strong>suprachiasmatic nucleus (SCN)</strong> of the hypothalamus. This clock independently regulates the timing of alertness and sleep propensity, largely independent of how long you have been awake. It creates a predictable wave of wakefulness promotion during the day and sleep promotion at night.</p>
+
+  <p>The interaction of S and C explains the characteristic "mid-afternoon dip" (post-lunch dip): Process C briefly reduces its wakefulness drive around 2–4 pm, unmasking accumulated Process S pressure. It also explains why we can feel alert late at night even after being awake for 16 hours — the C process provides a strong wakefulness signal in the evening hours to oppose the mounting S pressure.</p>
+
+  <div class="cycle-visual">
+    <div class="cycle-title">THE TWO-PROCESS MODEL — CONCEPTUAL</div>
+    <div style="font-size:0.8rem; color: rgba(245,240,232,0.6); margin-bottom:1rem;">Process S (blue) rises with wakefulness, falls during sleep. Process C (gold) follows a circadian rhythm. Sleep occurs when S exceeds the C threshold (dotted).</div>
+    <div style="height:120px; position:relative; border-bottom: 1px solid rgba(255,255,255,0.1);">
+      <svg viewBox="0 0 600 120" width="100%" height="120" preserveAspectRatio="none">
+        <!-- Process S -->
+        <polyline points="0,100 150,50 300,30 350,10 350,90 500,70 600,50" fill="none" stroke="rgba(74,111,165,0.8)" stroke-width="2.5"/>
+        <!-- Process C -->
+        <polyline points="0,80 75,60 150,40 225,30 300,40 375,70 450,85 525,70 600,50" fill="none" stroke="rgba(201,168,76,0.8)" stroke-width="2" stroke-dasharray="6,3"/>
+        <!-- Sleep zone shading -->
+        <rect x="350" y="0" width="150" height="120" fill="rgba(107,79,140,0.12)"/>
+        <text x="425" y="115" text-anchor="middle" fill="rgba(184,169,217,0.6)" font-size="9">SLEEP</text>
+        <text x="175" y="115" text-anchor="middle" fill="rgba(201,168,76,0.5)" font-size="9">WAKEFULNESS</text>
+        <text x="550" y="115" text-anchor="middle" fill="rgba(201,168,76,0.5)" font-size="9">WAKE</text>
+        <line x1="0" y1="55" x2="600" y2="55" stroke="rgba(255,255,255,0.1)" stroke-width="1" stroke-dasharray="3,3"/>
+      </svg>
+    </div>
+    <div class="cycle-legend">
+      <div class="legend-item"><div class="legend-dot" style="background:rgba(74,111,165,0.8)"></div>Process S (Sleep Pressure)</div>
+      <div class="legend-item"><div class="legend-dot" style="background:rgba(201,168,76,0.8)"></div>Process C (Circadian Drive)</div>
+      <div class="legend-item"><div class="legend-dot" style="background:rgba(107,79,140,0.4)"></div>Sleep Period</div>
+    </div>
+  </div>
+
+  <h3>Sleep Universality: Does Every Animal Sleep?</h3>
+  <p>Sleep, or sleep-like states, appears to be universal among animals with nervous systems. Evidence suggests:</p>
+  <ul>
+    <li><strong>Mammals and birds</strong> show clear REM and NREM sleep with EEG correlates</li>
+    <li><strong>Reptiles</strong> show partial REM-like activity, though less clear</li>
+    <li><strong>Fish and amphibians</strong> show behavioral quiescence with homeostatic regulation (sleep deprivation increases recovery sleep)</li>
+    <li><strong>Insects</strong> including fruit flies (Drosophila) show sleep-like rest states with the same molecular regulators (adenosine, dopamine, orexin analogs) as mammals</li>
+    <li><strong>Jellyfish and Hydra</strong> — organisms without a centralized nervous system — show circadian-regulated behavioral quiescence, suggesting sleep evolved before complex nervous systems</li>
+  </ul>
+
+  <p>Even the nematode worm <em>C. elegans</em>, with only 302 neurons, shows a sleep-like state called "lethargus" during developmental molting — regulated by genes (LIN-42, a period gene homolog) that are directly related to the human circadian clock. This suggests sleep is ancient, perhaps as old as animal life itself — at least 500 million years old.</p>
+
+  <div class="callout teal">
+    <span class="callout-label">Evolutionary Insight</span>
+    <p>Marine mammals like dolphins and certain whale species have evolved <strong>unihemispheric slow-wave sleep (USWS)</strong> — they sleep with one half of the brain at a time, allowing them to swim, breathe at the surface, and maintain vigilance while still achieving restorative sleep. Migratory birds (e.g., frigatebirds) sleep for seconds at a time during long oceanic flights using USWS. This demonstrates sleep is so vital that evolution has engineered remarkable solutions to maintain it.</p>
+  </div>
+</div>
+
+<div class="chapter-sep"></div>
+
+<!-- CHAPTER 3 -->
+<div class="chapter" id="ch3">
+  <div class="chapter-header">
+    <span class="chapter-number">CHAPTER THREE</span>
+    <h2 class="chapter-title">The Architecture <em>of a Night's Sleep</em></h2>
+    <p class="chapter-lead">"A single night of sleep is not one experience — it is a precisely choreographed symphony of four distinct states, cycling with biological precision."</p>
+  </div>
+
+  <h3>The Stages of Sleep</h3>
+  <p>Sleep is not uniform. Using EEG, polysomnography (PSG), electro-oculography (EOG), and electromyography (EMG), researchers have identified two major categories of sleep — <strong>NREM (Non-Rapid Eye Movement)</strong> and <strong>REM (Rapid Eye Movement)</strong> — further divided into stages.</p>
+
+  <p>The current standard (AASM 2007) classifies sleep into four stages:</p>
+
+  <div class="sleep-stages">
+    <div class="stage-bar">
+      <div class="stage-label">WAKE</div>
+      <div class="stage-track">
+        <div class="stage-fill" style="background: linear-gradient(90deg, rgba(201,168,76,0.8), rgba(201,168,76,0.5)); width: 95%;">Alpha (8-12 Hz) + Beta (13-30 Hz)</div>
+      </div>
+    </div>
+    <div class="stage-bar">
+      <div class="stage-label">N1</div>
+      <div class="stage-track">
+        <div class="stage-fill" style="background: linear-gradient(90deg, rgba(74,111,165,0.8), rgba(74,111,165,0.5)); width: 30%;">Theta (4-7 Hz) · 5% of sleep</div>
+      </div>
+    </div>
+    <div class="stage-bar">
+      <div class="stage-label">N2</div>
+      <div class="stage-track">
+        <div class="stage-fill" style="background: linear-gradient(90deg, rgba(45,106,106,0.9), rgba(45,106,106,0.6)); width: 60%;">Sleep spindles + K-complexes · 45–55%</div>
+      </div>
+    </div>
+    <div class="stage-bar">
+      <div class="stage-label">N3</div>
+      <div class="stage-track">
+        <div class="stage-fill" style="background: linear-gradient(90deg, rgba(107,79,140,0.9), rgba(107,79,140,0.6)); width: 25%;">Delta waves (0.5-4 Hz) · 15–25%</div>
+      </div>
+    </div>
+    <div class="stage-bar">
+      <div class="stage-label">REM</div>
+      <div class="stage-track">
+        <div class="stage-fill" style="background: linear-gradient(90deg, rgba(139,38,53,0.9), rgba(139,38,53,0.6)); width: 20%;">Mixed freq + atonia · 20–25%</div>
+      </div>
+    </div>
+  </div>
+
+  <h4>Stage N1 — Light NREM</h4>
+  <p><span class="stage-pill pill-n1">N1</span> The transition stage between wakefulness and sleep. EEG shows a shift from alpha waves to slower theta waves (4–7 Hz). Muscle tone decreases, breathing slows, and the eyes make slow rolling movements. Hypnic jerks — the sudden muscle twitches that jolt you awake — occur in N1 and are thought to be a vestigial reflex from our arboreal ancestors preventing falls from trees. Duration: 1–7 minutes. N1 comprises roughly 5% of total sleep time.</p>
+
+  <p>Consciousness does not fully disconnect in N1 — people awakened from N1 often deny having been asleep and may report dreamlike thought fragments called <strong>hypnagogic hallucinations</strong>.</p>
+
+  <h4>Stage N2 — Core NREM</h4>
+  <p><span class="stage-pill pill-n2">N2</span> The most prevalent stage, comprising 45–55% of total sleep. EEG is dominated by theta waves but is punctuated by two signature features unique to sleep:</p>
+  <ul>
+    <li><strong>Sleep spindles</strong> — bursts of oscillatory activity at 12–15 Hz, lasting 0.5–3 seconds, generated by thalamocortical circuits. Each spindle represents the thalamus actively blocking sensory input from reaching the cortex. Research by Diekelmann & Born (2010) shows spindle density correlates strongly with sleep-dependent memory consolidation — specifically procedural and declarative memory.</li>
+    <li><strong>K-complexes</strong> — large, slow biphasic waveforms, the largest identifiable EEG event in healthy brains. They appear spontaneously or in response to external stimuli. K-complexes are thought to represent the sleeping brain's automatic inhibitory response to environmental sounds that would otherwise cause arousal.</li>
+  </ul>
+
+  <h4>Stage N3 — Deep Slow-Wave Sleep (SWS)</h4>
+  <p><span class="stage-pill pill-n3">N3</span> The most physically restorative stage. Named for its hallmark <strong>delta waves</strong> (0.5–4 Hz, >75 µV amplitude), which account for ≥20% of the EEG. Also called "slow-wave sleep" (SWS) or deep sleep. During N3:</p>
+  <ul>
+    <li>Blood pressure drops 10–20%</li>
+    <li>Heart rate and breathing are at their slowest and most regular</li>
+    <li>Growth hormone (GH) secretion spikes — ~70% of daily GH is released during N3</li>
+    <li>Immune function is maximally enhanced — cytokine release peaks</li>
+    <li>Brain temperature drops by ~1°C</li>
+    <li>Arousal threshold is highest — hardest to wake someone from</li>
+    <li>Glymphatic activity peaks — cerebrospinal fluid flushes metabolic waste</li>
+  </ul>
+
+  <p>N3 is most concentrated in the first third of the night. If you go to bed late, you sacrifice disproportionately more N3 than any other stage. N3 decreases with age — older adults have significantly less deep sleep than young adults.</p>
+
+  <h4>REM Sleep — Rapid Eye Movement</h4>
+  <p><span class="stage-pill pill-rem">REM</span> The most brain-active stage of sleep. EEG resembles wakefulness — a low-voltage, mixed-frequency pattern sometimes called "paradoxical sleep" because the brain appears awake while the body is paralyzed. Key features:</p>
+  <ul>
+    <li><strong>Rapid eye movements</strong> — conjugate, burst-like eye movements beneath closed lids</li>
+    <li><strong>Muscle atonia</strong> — near-total paralysis of voluntary muscles (except diaphragm, eye muscles, middle ear muscles, and some sphincters), mediated by glycine and GABA inhibition of motor neurons from the brainstem</li>
+    <li><strong>Vivid dreaming</strong> — 80–90% of awakenings from REM report complex, narrative dreaming</li>
+    <li><strong>Variable autonomic activity</strong> — heart rate and breathing become irregular; blood pressure and cerebral blood flow fluctuate</li>
+    <li><strong>Penile/clitoral erection</strong> — a normal physiological phenomenon during REM, unrelated to dream content</li>
+    <li><strong>Thermoregulation suspended</strong> — the brain loses its ability to regulate body temperature in REM (we become temporarily poikilothermic)</li>
+  </ul>
+
+  <p>REM sleep is concentrated in the last third of the night. Cutting sleep short by even one or two hours disproportionately reduces REM sleep, which has profound consequences for emotional regulation, creativity, and memory.</p>
+
+  <h3>The Sleep Cycle</h3>
+  <p>These stages do not occur once — they cycle through the night in a predictable ~90-minute ultradian rhythm (sometimes called the Basic Rest-Activity Cycle, BRAC). A full night of 7–9 hours contains 4–6 complete cycles:</p>
+
+  <div class="cycle-visual">
+    <div class="cycle-title">TYPICAL 8-HOUR SLEEP HYPNOGRAM</div>
+    <div class="cycle-timeline">
+      <!-- Cycle 1 -->
+      <div class="cycle-block" style="height:20px; background:rgba(201,168,76,0.5); flex:0.3" title="Wake"></div>
+      <div class="cycle-block" style="height:25px; background:rgba(74,111,165,0.7); flex:0.3" title="N1"></div>
+      <div class="cycle-block" style="height:50px; background:rgba(45,106,106,0.8); flex:0.8" title="N2"></div>
+      <div class="cycle-block" style="height:90px; background:rgba(107,79,140,0.9); flex:1.2" title="N3 — deep"></div>
+      <div class="cycle-block" style="height:50px; background:rgba(45,106,106,0.8); flex:0.5" title="N2"></div>
+      <div class="cycle-block" style="height:35px; background:rgba(139,38,53,0.8); flex:0.8" title="REM 1 — short"></div>
+      <!-- Cycle 2 -->
+      <div class="cycle-block" style="height:25px; background:rgba(74,111,165,0.7); flex:0.2" title="N1"></div>
+      <div class="cycle-block" style="height:50px; background:rgba(45,106,106,0.8); flex:0.8" title="N2"></div>
+      <div class="cycle-block" style="height:80px; background:rgba(107,79,140,0.9); flex:0.9" title="N3"></div>
+      <div class="cycle-block" style="height:50px; background:rgba(45,106,106,0.8); flex:0.5" title="N2"></div>
+      <div class="cycle-block" style="height:45px; background:rgba(139,38,53,0.8); flex:1.0" title="REM 2"></div>
+      <!-- Cycle 3 -->
+      <div class="cycle-block" style="height:25px; background:rgba(74,111,165,0.7); flex:0.2" title="N1"></div>
+      <div class="cycle-block" style="height:55px; background:rgba(45,106,106,0.8); flex:1.0" title="N2"></div>
+      <div class="cycle-block" style="height:40px; background:rgba(107,79,140,0.9); flex:0.3" title="N3 — decreasing"></div>
+      <div class="cycle-block" style="height:55px; background:rgba(45,106,106,0.8); flex:0.7" title="N2"></div>
+      <div class="cycle-block" style="height:60px; background:rgba(139,38,53,0.8); flex:1.2" title="REM 3 — longer"></div>
+      <!-- Cycle 4 -->
+      <div class="cycle-block" style="height:25px; background:rgba(74,111,165,0.7); flex:0.2" title="N1"></div>
+      <div class="cycle-block" style="height:55px; background:rgba(45,106,106,0.8); flex:1.0" title="N2"></div>
+      <div class="cycle-block" style="height:55px; background:rgba(45,106,106,0.8); flex:0.5" title="N2"></div>
+      <div class="cycle-block" style="height:75px; background:rgba(139,38,53,0.8); flex:1.5" title="REM 4 — longest"></div>
+      <!-- Wake -->
+      <div class="cycle-block" style="height:20px; background:rgba(201,168,76,0.5); flex:0.3" title="Morning wake"></div>
+    </div>
+    <div style="display:flex; justify-content:space-between; margin-top:0.4rem; font-family:var(--mono-font); font-size:0.6rem; color:rgba(245,240,232,0.4);">
+      <span>11 PM</span><span>1 AM</span><span>3 AM</span><span>5 AM</span><span>7 AM</span>
+    </div>
+    <div class="cycle-legend" style="margin-top:1rem">
+      <div class="legend-item"><div class="legend-dot" style="background:rgba(201,168,76,0.5)"></div>Wake</div>
+      <div class="legend-item"><div class="legend-dot" style="background:rgba(74,111,165,0.7)"></div>N1</div>
+      <div class="legend-item"><div class="legend-dot" style="background:rgba(45,106,106,0.8)"></div>N2</div>
+      <div class="legend-item"><div class="legend-dot" style="background:rgba(107,79,140,0.9)"></div>N3 (Deep)</div>
+      <div class="legend-item"><div class="legend-dot" style="background:rgba(139,38,53,0.8)"></div>REM</div>
+    </div>
+  </div>
+
+  <p>Key pattern: <strong>deep sleep (N3) dominates the first half of the night; REM sleep dominates the second half.</strong> This is why early-night and late-night sleep serve fundamentally different biological purposes — cutting short either end of sleep imposes different costs on health and cognition.</p>
+</div>
+
+<div class="chapter-sep"></div>
+
+<!-- CHAPTER 4 -->
+<div class="chapter" id="ch4">
+  <div class="chapter-header">
+    <span class="chapter-number">CHAPTER FOUR</span>
+    <h2 class="chapter-title">The Circadian <em>Clock</em></h2>
+    <p class="chapter-lead">"Every cell in your body runs on a 24-hour clock. Understanding this clock is one of the most profound discoveries in modern biology."</p>
+  </div>
+
+  <h3>The Suprachiasmatic Nucleus — Master Clock</h3>
+  <p>The body's master circadian pacemaker resides in two tiny clusters of ~20,000 neurons in the anterior hypothalamus: the <strong>suprachiasmatic nucleus (SCN)</strong>. Sitting directly above the optic chiasm, the SCN receives direct light input from the retina via the <strong>retinohypothalamic tract (RHT)</strong>. Remarkably, if you removed the SCN from an animal and cultured it in a dish, it would continue oscillating with a ~24-hour rhythm — demonstrating the clock is genuinely intrinsic and not simply a response to external cues.</p>
+
+  <p>The SCN synchronizes downstream clocks in virtually every organ — liver, lungs, kidneys, skin, heart — via hormonal signals (primarily melatonin and cortisol) and the autonomic nervous system. This hierarchy of clocks — one master, trillions of peripheral — is called the <strong>circadian system</strong>.</p>
+
+  <h3>Molecular Clockwork — CLOCK/BMAL1 Loop</h3>
+  <p>The Nobel Prize in Physiology or Medicine in 2017 was awarded to Jeffrey Hall, Michael Rosbash, and Michael Young for elucidating the molecular mechanism of the circadian clock. At its core is a transcription-translation feedback loop:</p>
+
+  <div class="callout purple">
+    <span class="callout-label">Molecular Mechanism</span>
+    <p><strong>1.</strong> CLOCK and BMAL1 proteins form a heterodimer and activate transcription of <em>Per</em> and <em>Cry</em> genes.</p>
+    <p><strong>2.</strong> PER and CRY proteins accumulate over ~12 hours, then enter the nucleus and inhibit CLOCK/BMAL1 — shutting down their own production.</p>
+    <p><strong>3.</strong> PER/CRY are degraded over the next ~12 hours, relieving the inhibition and allowing the cycle to begin again.</p>
+    <p>This negative feedback loop takes ~24 hours per cycle, generating the fundamental circadian rhythm. Mutations in any of these genes alter clock timing — explaining why some people are extreme morning larks or night owls by genetics.</p>
+  </div>
+
+  <h3>Light — The Master Zeitgeber</h3>
+  <p>A "zeitgeber" (German: time-giver) is any external cue that synchronizes biological rhythms to the environment. Light is overwhelmingly the most powerful zeitgeber. The pathway:</p>
+
+  <p><strong>Intrinsically photosensitive retinal ganglion cells (ipRGCs)</strong> — a specialized subset of retinal cells containing the photopigment <strong>melanopsin</strong> — detect ambient light, particularly in the <strong>blue wavelength range (460–480 nm)</strong>. Unlike rod and cone photoreceptors for vision, ipRGCs respond slowly to sustained light and convey information about overall light intensity and duration. This signal travels via the RHT to the SCN, resetting the clock.</p>
+
+  <p>Light in the morning (<strong>phase advances</strong> the clock — makes you sleep earlier and wake earlier); light in the evening (<strong>phase delays</strong> the clock — shifts the cycle later). This asymmetry explains jet lag: eastward travel (phase advance) is harder than westward travel.</p>
+
+  <div class="callout red">
+    <span class="callout-label">Critical Modern Problem</span>
+    <p><strong>Artificial light at night</strong> — especially the blue-enriched LED light from phones, tablets, and screens — activates ipRGCs at the wrong time. Evening light exposure suppresses melatonin by up to 50–80%, delays clock phase by 1–3 hours, and reduces subsequent slow-wave sleep. This is not simply behavioral (staying up late) — it is a direct neurobiological disruption of the circadian system.</p>
+  </div>
+
+  <h3>Melatonin — The Hormone of Darkness</h3>
+  <p>Melatonin is synthesized from serotonin in the <strong>pineal gland</strong>, controlled directly by the SCN. Crucially, melatonin is not a sleep-inducing hormone — it is a <em>darkness signal</em>. It does not put you to sleep; it communicates to the body that it is night. Its release begins approximately <strong>2 hours before habitual sleep onset</strong> (a reference point called DLMO — Dim Light Melatonin Onset).</p>
+
+  <p>Melatonin coordinates downstream physiological preparation for sleep: body temperature drops, metabolism slows, blood pressure falls. Bright light (>10 lux at the eye) acutely suppresses melatonin — even a brief burst of bedroom light in the middle of the night causes rapid suppression that takes time to recover.</p>
+
+  <h3>Cortisol — The Morning Signal</h3>
+  <p>Cortisol follows the opposite rhythm to melatonin: it peaks about 30–45 minutes after waking in a phenomenon called the <strong>Cortisol Awakening Response (CAR)</strong>, then declines throughout the day. Cortisol suppresses melatonin, promotes glucose release for energy, sharpens attention, and activates the immune system — essentially the biochemical "good morning" signal. Chronic sleep disruption blunts the CAR, flattening the normal cortisol rhythm, which is associated with fatigue, mood dysregulation, and immune compromise.</p>
+
+  <h3>Chronotype — Your Personal Clock</h3>
+  <p>Chronotype refers to individual differences in preferred sleep timing. Approximately:</p>
+  <ul>
+    <li><strong>~25% Morning types ("larks")</strong> — naturally prefer early sleep/wake times; clock phase tends to be advanced</li>
+    <li><strong>~50% Intermediate types</strong></li>
+    <li><strong>~25% Evening types ("owls")</strong> — prefer late sleep/wake times; clock phase delayed</li>
+  </ul>
+
+  <p>Chronotype has a <strong>strong genetic basis</strong> — GWAS studies have identified hundreds of genetic variants associated with chronotype, including polymorphisms in <em>PER3</em>, <em>CLOCK</em>, and <em>CRY1</em>. It also shifts with age: children are early, adolescents shift dramatically late (the teenage sleep delay is real and biologically driven, not laziness), and older adults shift early again. Forcing people to work against their chronotype ("social jetlag") creates measurable metabolic, cardiovascular, and cognitive harm.</p>
+</div>
+
+<div class="chapter-sep"></div>
+
+<!-- CHAPTER 5 -->
+<div class="chapter" id="ch5">
+  <div class="chapter-header">
+    <span class="chapter-number">CHAPTER FIVE</span>
+    <h2 class="chapter-title">The Neuroscience <em>of Sleep</em></h2>
+    <p class="chapter-lead">"To understand sleep is to understand the deepest organizational logic of the brain itself."</p>
+  </div>
+
+  <h3>The Sleep-Wake Switch</h3>
+  <p>Wakefulness and sleep are not simply controlled by a single on/off switch. They are governed by competing neural populations that mutually inhibit each other — described by Saper et al. (2001) as a <strong>"flip-flop switch"</strong> model that produces stability and rapid transitions.</p>
+
+  <p><strong>Wake-promoting systems:</strong></p>
+  <ul>
+    <li><strong>Locus coeruleus (LC)</strong> — norepinephrine; fires maximally during waking, minimally during NREM, silenced in REM</li>
+    <li><strong>Dorsal raphe nucleus (DRN)</strong> — serotonin; similar firing pattern to LC</li>
+    <li><strong>Tuberomammillary nucleus (TMN)</strong> — histamine; histamine H1 receptors are blocked by antihistamine medications, causing drowsiness</li>
+    <li><strong>Pedunculopontine / laterodorsal tegmental nuclei (PPT/LDT)</strong> — acetylcholine; active in waking and REM</li>
+    <li><strong>Lateral hypothalamus</strong> — orexin/hypocretin; the stability switch of the system</li>
+    <li><strong>Ventral tegmental area (VTA)</strong> — dopamine; not classically a "sleep/wake" system but strongly influences arousal and reward-driven wakefulness</li>
+  </ul>
+
+  <p><strong>Sleep-promoting systems:</strong></p>
+  <ul>
+    <li><strong>Ventrolateral preoptic area (VLPO)</strong> — GABA + galanin; the primary sleep center; inhibits all wake-promoting nuclei during sleep</li>
+    <li><strong>Median preoptic nucleus (MnPO)</strong> — sensitive to warm temperature; explains why a warm bath promotes sleep onset</li>
+    <li><strong>Basal forebrain</strong> — adenosine accumulation here drives Process S sleep pressure</li>
+  </ul>
+
+  <h3>The Orexin System — Gatekeeper of Consciousness</h3>
+  <p>Orexin (also called hypocretin) is a neuropeptide produced exclusively by a small cluster of ~70,000–80,000 neurons in the lateral hypothalamus. Despite their small number, orexinergic neurons project widely throughout the brain — to virtually all arousal systems. Orexin provides a sustained stabilizing drive to wakefulness: when orexin is high, the flip-flop switch is held firmly in the "wake" position; when orexin declines (at night), the switch flips toward sleep.</p>
+
+  <div class="callout red">
+    <span class="callout-label">Disease Connection</span>
+    <p><strong>Narcolepsy</strong> is caused by the autoimmune destruction of orexin neurons — patients have nearly undetectable CSF orexin levels. This destroys the stability of the wake-sleep switch, causing sudden intrusions of REM sleep (and its associated muscle atonia — cataplexy) into wakefulness. This discovery, by Mignot and Yanagisawa in 1999–2001, was one of the most illuminating findings in sleep neuroscience.</p>
+  </div>
+
+  <h3>Thalamic Gating — How the Sleeping Brain Blocks the World</h3>
+  <p>The thalamus acts as the brain's sensory relay station and gatekeeper. During NREM sleep, <strong>thalamic reticular neurons</strong> shift into a slow oscillatory mode and produce hyperpolarizing inhibitory bursts that prevent sensory signals from reaching the cortex. The sleep spindles visible on EEG are the signature of this thalamic blocking mechanism — each spindle literally prevents environmental sounds, touches, and other stimuli from reaching conscious awareness.</p>
+
+  <p>This is why you can sleep through routine sounds (a fan, traffic) but wake to meaningful ones (your name, a baby's cry) — the thalamic gate has pre-existing templates for what information should breach the block.</p>
+
+  <h3>Slow Oscillations — The Sleeping Cortex</h3>
+  <p>During NREM sleep, the cortex spontaneously oscillates between two states at ~0.75 Hz:</p>
+  <ul>
+    <li><strong>UP state</strong> — neurons depolarize and fire at near-waking rates for ~300 ms</li>
+    <li><strong>DOWN state</strong> — neurons hyperpolarize and cease firing for ~200–400 ms (cortical silence)</li>
+  </ul>
+
+  <p>These slow oscillations, described by Massimini et al. (2004) and Tononi's group, appear to coordinate the synchronization of hippocampal-cortical dialogue during memory consolidation. Specifically, hippocampal <strong>sharp-wave ripples (SWRs)</strong> occur during cortical UP states and are phase-coupled with sleep spindles — a three-way interaction (slow oscillation → spindle → SWR) that is thought to be the neural signature of memory transfer from hippocampus to neocortex.</p>
+
+  <h3>The Glymphatic System — Sleep's Waste Management</h3>
+  <p>In a landmark 2013 <em>Science</em> paper, Maiken Nedergaard and colleagues at the University of Rochester discovered the <strong>glymphatic system</strong> — a brain-wide waste clearance system that operates primarily during sleep.</p>
+
+  <p>The mechanism: during sleep, glial cells (astrocytes) shrink by ~60%, dramatically expanding the interstitial space. This allows cerebrospinal fluid (CSF) to flow forcefully through periarterial channels and flush out metabolic waste products through perivenous channels — literally washing the brain clean. The wastes cleared include:</p>
+
+  <ul>
+    <li><strong>Amyloid-beta (Aβ)</strong> — the peptide that aggregates into Alzheimer's plaques</li>
+    <li><strong>Tau protein</strong> — which forms neurofibrillary tangles in Alzheimer's and other tauopathies</li>
+    <li><strong>Lactate</strong> — a metabolic byproduct of neural activity</li>
+    <li><strong>Other neurotoxic byproducts</strong> of daily metabolic activity</li>
+  </ul>
+
+  <div class="callout gold">
+    <span class="callout-label">Major Implication</span>
+    <p>Chronic sleep deprivation leads to measurable accumulation of amyloid-beta in the human brain within just one night, as shown by Shokri-Kojori et al. (2018) using PET imaging. Epidemiological data consistently show that short sleep duration (≤6 hours) is a significant risk factor for Alzheimer's disease — with estimated OR of 1.68 (Shi et al. meta-analysis, 2018). This represents the most compelling biological mechanism linking sleep to neurodegeneration.</p>
+  </div>
+</div>
+
+<div class="chapter-sep"></div>
+
+<!-- CHAPTER 6 -->
+<div class="chapter" id="ch6">
+  <div class="chapter-header">
+    <span class="chapter-number">CHAPTER SIX</span>
+    <h2 class="chapter-title">Dreams & the <em>Biology of REM</em></h2>
+    <p class="chapter-lead">"Dreams are not noise in the sleeping brain — they are a purpose-built simulation environment for emotional processing, memory integration, and creative insight."</p>
+  </div>
+
+  <h3>What Are Dreams?</h3>
+  <p>Dreams are spontaneous, internally generated sensory and cognitive experiences occurring during sleep — most vividly during REM. Characteristics of REM dreams include narrative structure, emotional intensity, visual imagery (typically in color), time distortion, incorporation of recent memories (the "day residue effect"), and a reduced capacity for logical critique (explaining the uncritical acceptance of bizarre dream events).</p>
+
+  <p>Dreams also occur in NREM sleep, but NREM dreams tend to be more thought-like, less visual, less narrative, and less emotionally intense compared to REM dreams. N3 dreams, when reported, often involve simpler, isolated concepts or sensations.</p>
+
+  <h3>The Neuroscience of Dreaming</h3>
+  <p>Neuroimaging of the dreaming brain reveals a distinctive pattern:</p>
+  <ul>
+    <li><strong>Hyperactive</strong>: Limbic system (amygdala, hippocampus, anterior cingulate cortex, visual association cortex) — explaining emotional intensity and memory incorporation</li>
+    <li><strong>Hypoactive</strong>: Dorsolateral prefrontal cortex (DLPFC) — the seat of rational judgment, working memory, and reality-testing — explaining why dreams feel real and illogical events go unchallenged</li>
+    <li><strong>Amygdala activation</strong> during REM is up to 30% higher than in wakefulness — explaining the predominantly emotional, often threatening nature of dreams</li>
+  </ul>
+
+  <h3>Activation-Synthesis Theory vs. Threat Simulation</h3>
+  <p><strong>Hobson and McCarley (1977)</strong> proposed the <strong>activation-synthesis hypothesis</strong>: dreams are the cortex's attempt to make meaning from random electrical activation generated by the brainstem (PGO waves — ponto-geniculo-occipital waves that drive the rapid eye movements of REM). In this view, dreams are the brain's "interpretation" of noise — narrative is imposed post-hoc.</p>
+
+  <p>More recent theories, particularly <strong>Revonsuo's Threat Simulation Theory (2000)</strong>, argue that dreams have a genuine functional purpose: they are an evolved mechanism for simulating threatening situations in a safe offline environment, rehearsing threat-avoidance responses. Supporting evidence: dreams disproportionately feature threats, chases, and social conflicts; PTSD patients have nightmares that specifically replay traumatic threats.</p>
+
+  <p><strong>Matthew Walker's Overnight Therapy model (2009)</strong> proposes that REM sleep provides a neurochemical environment uniquely suited to reprocessing emotional memories. During REM, norepinephrine (associated with emotional reactivity and stress) drops to its lowest levels of the entire 24-hour cycle — the <em>only</em> time the brain is norepinephrine-free. This allows the hippocampus and amygdala to replay emotional experiences without triggering the full stress response, gradually reducing the emotional intensity of difficult memories. This is the neural basis of "sleeping on it" and may explain the therapeutic mechanism of EMDR therapy, which uses similar eye-movement patterns.</p>
+
+  <h3>Lucid Dreaming</h3>
+  <p>Lucid dreaming — becoming aware that one is dreaming while still within the dream — was experimentally verified by Stephen LaBerge at Stanford in 1980 using a pre-agreed eye-movement signal protocol. Lucid dreamers exhibit unusual reactivation of the DLPFC during REM — the region that is normally suppressed — providing metacognitive awareness of the dream state. Lucid dreaming occurs more frequently in the later REM periods of the night and can be facilitated by the MILD (Mnemonic Induction of Lucid Dreams) and WBTB (Wake Back to Bed) techniques.</p>
+
+  <h3>The REM Motor Paralysis System</h3>
+  <p>The muscle atonia of REM sleep is actively generated by a specific brainstem circuit. The <strong>subcoeruleus nucleus</strong> (SLD — sublaterodorsal nucleus) activates spinal interneurons using glycine and GABA to hyperpolarize motor neurons — preventing dream movements from becoming actual movements. Dysfunction of this circuit causes <strong>REM Sleep Behavior Disorder (RBD)</strong>, where people physically act out their dreams — an important clinical sign, as RBD strongly predicts future Parkinson's disease (see Chapter 9).</p>
+
+  <div class="pull-quote">"In the dream, I thought I was awake. In waking, perhaps I'm still dreaming. The brain, it seems, generates reality from within as much as it receives it from without." — Paraphrase of neuroscientist Antonio Damasio</div>
+</div>
+
+<div class="chapter-sep"></div>
+
+<!-- CHAPTER 7 -->
+<div class="chapter" id="ch7">
+  <div class="chapter-header">
+    <span class="chapter-number">CHAPTER SEVEN</span>
+    <h2 class="chapter-title">The Functions <em>of Sleep</em></h2>
+    <p class="chapter-lead">"Sleep is not one thing — it is a biological master switch that governs memory, immunity, metabolism, cardiovascular health, emotional stability, and the very architecture of the brain."</p>
+  </div>
+
+  <div class="fact-grid">
+    <div class="fact-card"><div class="number">100%</div><div class="unit">Memory consolidation</div><div class="desc">New memories require sleep to become permanent</div></div>
+    <div class="fact-card"><div class="number">3×</div><div class="unit">Vaccine response</div><div class="desc">Sleep-deprived individuals show 3x lower antibody response to flu vaccine</div></div>
+    <div class="fact-card"><div class="number">40%</div><div class="unit">Emotional reactivity</div><div class="desc">Amygdala response to negative stimuli increases 40–60% after one night of poor sleep</div></div>
+    <div class="fact-card"><div class="number">70%</div><div class="unit">GH secretion</div><div class="desc">70% of daily growth hormone is released during N3 sleep</div></div>
+    <div class="fact-card"><div class="number">2×</div><div class="unit">Glymphatic flow</div><div class="desc">Brain waste clearance doubles during NREM sleep</div></div>
+    <div class="fact-card"><div class="number">36%</div><div class="unit">Cancer risk</div><div class="desc">Short sleep associates with 36% increase in colorectal cancer risk (Epidemiological data)</div></div>
+  </div>
+
+  <h3>Memory Consolidation</h3>
+  <p>Sleep is essential for converting labile, short-term memories held in the hippocampus into durable long-term memories stored in the neocortex. This process is called <strong>systems consolidation</strong> and involves a sleep-specific dialogue between hippocampus and neocortex, orchestrated by the three-way interaction of slow oscillations, sleep spindles, and hippocampal sharp-wave ripples described in Chapter 5.</p>
+
+  <p>Different memory types depend on different sleep stages:</p>
+  <ul>
+    <li><strong>Declarative memory</strong> (facts, episodic memories) — primarily consolidated during N2 and N3 NREM via hippocampal-cortical dialogue</li>
+    <li><strong>Procedural/motor memory</strong> (skills, sequences) — strengthened during N2 sleep spindles and, in some tasks, during REM</li>
+    <li><strong>Emotional memory</strong> — reprocessed and the emotional charge reduced during REM (Walker's "overnight therapy")</li>
+    <li><strong>Creative/associative connections</strong> — REM sleep facilitates the detection of hidden rules and abstract connections across memory (Stickgold & Walker, 2004)</li>
+  </ul>
+
+  <div class="callout">
+    <span class="callout-label">Classic Study</span>
+    <p>Wagner et al. (2004, <em>Nature</em>) trained subjects on a mathematical sequence task. 59% of subjects who slept between training and testing spontaneously discovered a hidden shortcut — compared to only 23% who did not sleep. REM sleep specifically generated creative insight, not simply consolidation. The famous Kekulé ring structure of benzene and McCartney's melody for "Yesterday" were reportedly discovered in dreams.</p>
+  </div>
+
+  <h3>Immune Function</h3>
+  <p>The immune system and sleep are profoundly bidirectionally linked. Cytokines — the signaling molecules of the immune system (particularly IL-1β, TNF-α, IL-6) — are both induced by and inducers of sleep. During N3 sleep, natural killer (NK) cell activity is enhanced, T-cell division increases, and immunological memory consolidation (analogous to neural memory consolidation) occurs in lymph nodes and bone marrow.</p>
+
+  <p>Prather et al. (2015) experimentally exposed 164 healthy adults to rhinovirus (common cold virus). Those sleeping ≤5 hours were <strong>4.5 times more likely</strong> to develop a cold than those sleeping ≥7 hours. Sleep deprivation before flu vaccination reduces protective antibody titers by over 50% one month later. Military studies show dramatically increased infection rates during sleep-restricted training operations.</p>
+
+  <h3>Metabolic and Endocrine Regulation</h3>
+  <p>Sleep is critical for metabolic homeostasis:</p>
+  <ul>
+    <li><strong>Insulin sensitivity</strong> drops 20–30% after just 3–5 nights of restricted sleep (6 hours), matching the sensitivity seen in pre-diabetic patients</li>
+    <li><strong>Ghrelin</strong> (hunger hormone) increases; <strong>leptin</strong> (satiety hormone) decreases after sleep restriction — driving increased caloric intake of ~300+ kcal/day</li>
+    <li><strong>Growth hormone</strong> (GH) — secreted in large pulses during N3; GH drives cell repair, fat oxidation, and muscle synthesis. Loss of N3 sleep directly reduces GH release</li>
+    <li><strong>Cortisol</strong> — sleep deprivation elevates evening cortisol, promoting visceral fat accumulation, gluconeogenesis, and insulin resistance</li>
+    <li><strong>Thyroid-stimulating hormone (TSH)</strong> peaks at sleep onset; chronic sleep restriction blunts the TSH pulse</li>
+  </ul>
+
+  <h3>Cardiovascular Protection</h3>
+  <p>Sleep provides profound cardiovascular protection through multiple mechanisms:</p>
+  <ul>
+    <li>During N3, heart rate and blood pressure drop to their 24-hour lowest — this "nocturnal dipping" is cardioprotective. Non-dippers (those who lack this nocturnal BP reduction) have significantly elevated cardiovascular risk</li>
+    <li>Sleep deprivation activates the sympathetic nervous system, elevates inflammatory markers (CRP, IL-6), promotes endothelial dysfunction, and accelerates atherosclerosis</li>
+    <li>The risk of myocardial infarction increases by 24% on the Monday following the spring Daylight Saving Time change (when clocks spring forward, reducing sleep by ~1 hour) — a natural experiment demonstrating acute sleep loss causes acute cardiovascular events (Janszky & Ljung, 2008)</li>
+  </ul>
+
+  <h3>Synaptic Homeostasis — Sleep as Brain Maintenance</h3>
+  <p>Giulio Tononi and Chiara Cirelli's <strong>Synaptic Homeostasis Hypothesis (SHY)</strong> proposes that wakefulness is characterized by net synaptic potentiation — learning and experience strengthen synaptic connections throughout the day, increasing energy and space requirements. Sleep, specifically NREM slow-wave sleep, performs <strong>synaptic downscaling</strong> — selectively weakening the relatively weaker synaptic connections while preserving the stronger ones, thereby resetting the brain for new learning the following day.</p>
+
+  <p>Evidence supporting SHY: synaptic proteins (GluA1, Arc), cortical excitability markers, and fMRI connectivity measures are all elevated after waking and restored after sleep. The slow oscillations of NREM mathematically implement the downscaling process.</p>
+</div>
+
+<div class="chapter-sep"></div>
+
+<!-- CHAPTER 8 -->
+<div class="chapter" id="ch8">
+  <div class="chapter-header">
+    <span class="chapter-number">CHAPTER EIGHT</span>
+    <h2 class="chapter-title">Sleep <em>Deprivation</em></h2>
+    <p class="chapter-lead">"No biological function that we know of is not impaired by sleep deprivation. Sleep loss is not a badge of honor — it is a biological catastrophe unfolding in slow motion."</p>
+  </div>
+
+  <h3>Acute Total Sleep Deprivation</h3>
+  <p>The longest scientifically monitored voluntary sleep deprivation in history was performed by Randy Gardner in 1964, who stayed awake for 11 days and 24 minutes (264 hours) under the supervision of William Dement. Gardner experienced cognitive impairment, paranoia, hallucinations, and motor difficulties — but recovered with extended recovery sleep and reported no long-term consequences.</p>
+
+  <p>However, the famous fatal familial insomnia (FFI) cases demonstrate that total, prolonged sleep deprivation is lethal — death typically following 6–30 months after onset. In animal studies (Rechtschaffen, 1983–1989), rats deprived of all sleep died within 11–32 days, showing skin lesions, temperature dysregulation, and systemic infection — the specific cause of death appearing to be a breakdown of the body's ability to regulate core temperature and fight infection.</p>
+
+  <h3>Chronic Partial Sleep Restriction — The Hidden Epidemic</h3>
+  <p>Far more relevant to modern life is <strong>chronic partial sleep restriction</strong> — consistently sleeping 1–2 hours less than needed. The Van Dongen et al. (2003) landmark study restricted healthy adults to 6, 4, or 8 hours per night for 14 days. The 6-hour group showed equivalent cognitive impairment to two full nights of total sleep deprivation by day 14 — but crucially, they <em>did not feel as impaired as they actually were</em>. Subjective sleepiness plateaued after a few days while objective performance continued to deteriorate. This is the most dangerous aspect of chronic sleep restriction: <strong>you lose the ability to accurately perceive how impaired you are.</strong></p>
+
+  <div class="callout red">
+    <span class="callout-label">Critical Danger</span>
+    <p>After two weeks of sleeping 6 hours per night, subjects' cognitive performance was equivalent to being legally drunk (0.1% blood alcohol). Yet the subjects rated themselves as only "slightly sleepy." Drowsy driving causes more fatal road accidents than alcohol-impaired driving in some studies — and unlike alcohol, there is no breathalyzer for sleepiness.</p>
+  </div>
+
+  <h3>Systemic Effects of Chronic Sleep Deprivation</h3>
+  <table class="data-table">
+    <tr><th>System</th><th>Effect of Chronic Sleep Restriction</th></tr>
+    <tr><td>Cognition</td><td>Attention, working memory, reaction time, decision-making all impaired; equivalent to 2+ nights without sleep after 2 weeks at 6h/night</td></tr>
+    <tr><td>Emotional</td><td>40–60% increase in amygdala reactivity; loss of emotional prefrontal regulation; increased anxiety, irritability, emotional lability</td></tr>
+    <tr><td>Immune</td><td>NK cell activity drops 70% after one night of 4h sleep; increased infection susceptibility; reduced vaccine efficacy</td></tr>
+    <tr><td>Cardiovascular</td><td>Elevated CRP, IL-6; reduced heart rate variability; 45% increased risk of heart attack in short sleepers (Sofi et al.)</td></tr>
+    <tr><td>Metabolic</td><td>20–30% reduced insulin sensitivity; increased ghrelin, decreased leptin; 45% increased obesity risk</td></tr>
+    <tr><td>Oncological</td><td>Suppressed NK cell activity allows cancer cells to evade surveillance; WHO classified nightshift work as probable carcinogen (2A) in 2007</td></tr>
+    <tr><td>Neurological</td><td>Amyloid-beta and tau accumulation; increased Alzheimer's risk; slowed neural conduction; cognitive reserve depletion</td></tr>
+    <tr><td>Reproductive</td><td>In men sleeping 5–6h: testosterone levels equivalent to 10 years older; reduced sperm count, motility, morphology</td></tr>
+    <tr><td>DNA Integrity</td><td>Sleep deprivation increases DNA strand breaks; reduced expression of DNA repair genes (Carroll et al., 2019)</td></tr>
+  </table>
+
+  <h3>Can You "Catch Up" on Sleep?</h3>
+  <p>The concept of "sleep debt" is both real and limited. Researchers at Penn Medicine (Depner et al., 2019) showed that after a work week of restricted sleep (6h/night), weekend "recovery sleep" (sleeping in) did not restore baseline metabolic markers — insulin sensitivity remained impaired even after two days of recovery. Similarly, while some cognitive functions recover relatively quickly, others (particularly sustained attention) require more than a weekend to normalize.</p>
+
+  <p>More critically: <strong>the health consequences of accumulated chronic sleep deprivation — arterial plaque, amyloid accumulation, immune dysregulation — appear not to be fully reversible by later catch-up sleep.</strong> Prevention is more effective than recovery. The brain cannot bank sleep in advance, and the body cannot fully repay a large accumulated debt.</p>
+</div>
+
+<div class="chapter-sep"></div>
+
+<!-- CHAPTER 9 -->
+<div class="chapter" id="ch9">
+  <div class="chapter-header">
+    <span class="chapter-number">CHAPTER NINE</span>
+    <h2 class="chapter-title">Sleep <em>Disorders</em></h2>
+    <p class="chapter-lead">"Sleep disorders affect 1 in 3 adults worldwide — yet remain among the most underdiagnosed conditions in medicine, often dismissed as 'just tiredness.'"</p>
+  </div>
+
+  <h3>Insomnia Disorder</h3>
+  <p>Insomnia is the most prevalent sleep disorder, affecting approximately <strong>10–15% of adults chronically</strong> and up to 30–35% acutely (at some point in life). It is defined not merely by difficulty sleeping, but by the triad of: (1) difficulty initiating or maintaining sleep, or early morning awakening; (2) adequate sleep opportunity; (3) significant daytime impairment. Crucially, insomnia is primarily a disorder of <strong>hyperarousal</strong> — elevated cortical, autonomic, and cognitive arousal that prevents the normal transition into sleep, rather than a deficit of sleep drive.</p>
+
+  <p><strong>Cognitive Behavioral Therapy for Insomnia (CBT-I)</strong> is the evidence-based first-line treatment, recommended above sleeping medications by the American College of Physicians, NIH, and European Sleep Research Society. CBT-I produces durable changes in approximately 70–80% of patients and works through: sleep restriction therapy (consolidating fragmented sleep), stimulus control (reconditioning the bed as a sleep cue), cognitive restructuring (challenging hyperarousal-promoting beliefs), and relaxation training.</p>
+
+  <h3>Obstructive Sleep Apnea (OSA)</h3>
+  <p>OSA affects an estimated <strong>1 billion people worldwide</strong> (Benjafield et al., 2019 estimate) — making it perhaps the single most prevalent sleep disorder globally, yet 80–90% of cases remain undiagnosed. During OSA, pharyngeal muscles relax excessively during sleep, the airway collapses, breathing stops (apnea) for 10 seconds to 2+ minutes, oxygen desaturates, and the brain generates an arousal to restore breathing — preventing deep sleep and REM. These events can occur 5–100+ times per hour.</p>
+
+  <p>OSA is a risk factor for: hypertension, atrial fibrillation, heart failure, stroke, type 2 diabetes, Alzheimer's disease, depression, and dramatically increased motor vehicle accident risk. CPAP (Continuous Positive Airway Pressure) — a mask providing pressurized air to keep the airway open — is the primary treatment.</p>
+
+  <h3>Narcolepsy</h3>
+  <p>Narcolepsy Type 1 is an autoimmune disorder in which HLA-DQB1*06:02-positive T cells target and destroy orexinergic neurons in the lateral hypothalamus — resulting in nearly complete loss of orexin (hypocretin) signaling. This destabilizes the sleep-wake switch, causing: excessive daytime sleepiness, cataplexy (sudden muscle weakness triggered by strong emotion), sleep paralysis, hypnagogic/hypnopompic hallucinations, and fragmented nocturnal sleep. Prevalence: ~1 in 2,000. First-line treatment: stimulants (modafinil), sodium oxybate (GHB — consolidates nighttime sleep), and venlafaxine for cataplexy. New treatments targeting orexin receptor agonism are in clinical trials.</p>
+
+  <h3>REM Sleep Behavior Disorder (RBD)</h3>
+  <p>RBD involves loss of the normal motor atonia of REM sleep, causing patients to physically act out dreams — kicking, punching, shouting. It is strongly associated with alpha-synuclein pathology: approximately <strong>80–90% of patients with idiopathic RBD will develop Parkinson's disease, Lewy body dementia, or multiple system atrophy within 15 years</strong> — making it the most specific prodromal biomarker of neurodegeneration known. This makes RBD diagnosis profoundly important for future neuroprotective intervention trials.</p>
+
+  <h3>Restless Legs Syndrome (RLS) / Willis-Ekbom Disease</h3>
+  <p>RLS affects 5–15% of adults — an uncomfortable urge to move the legs, worsened at rest and in the evening, relieved by movement. Iron deficiency in the substantia nigra (even with normal serum iron) is a key mechanism — affecting dopaminergic function. Periodic limb movement disorder (PLMD) often co-occurs. Treatment: iron supplementation, dopamine agonists (pramipexole, ropinirole), alpha-2-delta ligands (gabapentin). Augmentation (worsening of symptoms with long-term dopamine agonist use) is a significant clinical challenge.</p>
+
+  <h3>Parasomnias</h3>
+  <p>Parasomnias are undesirable physical or experiential events occurring during sleep:</p>
+  <ul>
+    <li><strong>Sleepwalking (somnambulism)</strong> — NREM disorder; occurs in N3; more common in children; genetic predisposition; triggered by sleep deprivation, fever, certain medications</li>
+    <li><strong>Night terrors (sleep terrors)</strong> — NREM arousal; child screams inconsolably but is unresponsive; no dream recall; distinguished from nightmares (which are REM events with recall)</li>
+    <li><strong>Nightmare disorder</strong> — recurrent, distressing nightmares that cause daytime dysfunction; common in PTSD; treated with Image Rehearsal Therapy (IRT) and prazosin</li>
+    <li><strong>Sleep paralysis</strong> — transient inability to move or speak at sleep onset or awakening; REM atonia persists into wakefulness; often accompanied by terrifying hallucinations; culturally interpreted as "old hag," "ghost pressing," etc. across cultures</li>
+    <li><strong>Sexsomnia</strong> — sexual behavior during NREM sleep without awareness</li>
+  </ul>
+
+  <h3>Circadian Rhythm Sleep-Wake Disorders</h3>
+  <ul>
+    <li><strong>Delayed Sleep Phase Disorder (DSPD)</strong> — extreme evening chronotype; very late sleep onset, difficulty waking in morning; affects ~1% of adults, much higher in adolescents; genetic variants in CRY1; treated with morning bright light, melatonin, chronotherapy</li>
+    <li><strong>Advanced Sleep Phase Disorder (ASPD)</strong> — extreme morning chronotype; PERIOD2 gene mutation; treated with evening bright light</li>
+    <li><strong>Non-24-hour Sleep-Wake Disorder</strong> — most common in blind individuals (no light input to SCN); clock free-runs on its ~24.2-hour intrinsic period; treated with tasimelteon (melatonin receptor agonist)</li>
+    <li><strong>Shift Work Disorder</strong> — affects 15–25% of shift workers; associated with metabolic syndrome, cancer, cardiovascular disease, reduced cognitive performance</li>
+  </ul>
+
+  <div class="callout gold">
+    <span class="callout-label">Rare Genetic Disorder</span>
+    <p><strong>Fatal Familial Insomnia (FFI)</strong> is caused by a point mutation in the prion protein gene (PRNP D178N), producing an abnormal prion protein that destroys thalamic neurons — particularly the thalamic nuclei that gate sleep. Affected individuals progressively lose the ability to sleep, developing hallucinations, autonomic dysfunction, and dementia, dying typically within 7–36 months. No treatment exists. Approximately 40 families worldwide carry the mutation. A sporadic form (sFI) can occur without the inherited mutation.</p>
+  </div>
+</div>
+
+<div class="chapter-sep"></div>
+
+<!-- CHAPTER 10 -->
+<div class="chapter" id="ch10">
+  <div class="chapter-header">
+    <span class="chapter-number">CHAPTER TEN</span>
+    <h2 class="chapter-title">Sleep Across <em>the Lifespan</em></h2>
+    <p class="chapter-lead">"The architecture of sleep changes radically from womb to old age — and each developmental stage has unique vulnerabilities when that architecture is disrupted."</p>
+  </div>
+
+  <h3>Prenatal and Neonatal Sleep</h3>
+  <p>REM sleep (called "active sleep" in neonates) is extraordinarily abundant before and after birth — accounting for <strong>~80% of sleep time</strong> in premature infants and ~50% in full-term newborns. This reflects the critical role of REM in brain development: during active sleep, the developing brain generates intrinsic neural activity that drives the formation and pruning of synaptic connections. This is the brain building itself. Reducing REM in newborn animals produces lifelong neurological deficits.</p>
+
+  <p>Newborns sleep 16–18 hours per day but in polyphasic, ultradian cycles of ~50 minutes (half that of adults), with active sleep (REM) alternating with quiet sleep (NREM). Adult-like sleep patterns with consolidated nocturnal sleep don't fully emerge until ages 3–5.</p>
+
+  <h3>Childhood Sleep</h3>
+  <p>Children aged 3–13 have extraordinarily high N3 slow-wave sleep — their sleep architecture is dramatically richer in deep sleep than adults. Growth hormone secretion during N3 directly drives growth. Children typically generate 1–2 hours of N3 per night compared to 20–40 minutes in a healthy adult. Sleep is the primary hormonal driver of physical growth — "growth spurts" in children literally occur preferentially during periods of increased sleep.</p>
+
+  <p>Adequate sleep in children is critical for: learning, attention, behavioral regulation, emotional development, immune function, and physical growth. The American Academy of Pediatrics recommends: toddlers (1–2y): 11–14h; preschool (3–5y): 10–13h; school-age (6–12y): 9–12h.</p>
+
+  <h3>Adolescent Sleep — The Dramatic Biological Shift</h3>
+  <p>Adolescence involves a <strong>biological delay of the circadian clock</strong> — the largest single clock shift in normal human development, creating a delay of 1–3 hours in natural sleep timing. This is driven by changes in light sensitivity of the ipRGC system, pubertal hormones, and altered adenosine sensitivity — all of which shift the adolescent toward later sleep onset and later natural awakening. This is universally observed across cultures and mammalian species — demonstrating it is biological, not behavioral.</p>
+
+  <p>Yet most school start times in the world (and particularly in India and the USA) demand adolescents wake by 6–7 AM — 2–3 hours before their biologically optimal wake time. This creates <strong>"social jetlag"</strong> that chronically deprives teenagers of necessary REM and late-cycle sleep. Consequences are severe: impaired academic performance, increased depression and anxiety, obesity, drowsy-driving accidents, and increased suicide risk.</p>
+
+  <div class="callout teal">
+    <span class="callout-label">Policy Evidence</span>
+    <p>Studies of school districts that delayed start times by 30–60 minutes show: 10–18% improvement in attendance and graduation rates, 70% reduction in drowsy driving accidents, improved standardized test scores, decreased depression and anxiety symptoms, and reduced BMI (Wahlstrom et al., AAP policy statement, 2014). The American Academy of Pediatrics formally recommends middle and high schools start no earlier than 8:30 AM.</p>
+  </div>
+
+  <h3>Adult Sleep</h3>
+  <p>Recommended sleep for adults 18–64 is <strong>7–9 hours per night</strong> (NSF/AASM consensus). Less than 6 hours or more than 10 hours per night are associated with increased all-cause mortality in large epidemiological studies. The U-shaped mortality curve (risk at both extremes) suggests a biological optimal range — though the risk at the long end may partly reflect sleep disorders causing extended time in bed.</p>
+
+  <h3>Aging and Sleep</h3>
+  <p>Sleep changes profoundly with aging — not because sleep needs decrease (older adults still need 7–8 hours), but because the <em>ability</em> to generate sleep deteriorates:</p>
+  <ul>
+    <li><strong>N3 slow-wave sleep</strong> declines precipitously — men lose 80% of their N3 sleep between age 20 and 70; women lose somewhat less due to hormonal protection</li>
+    <li><strong>Sleep efficiency</strong> decreases — more time in bed is spent awake</li>
+    <li><strong>Sleep fragmentation</strong> increases — more brief arousals per hour</li>
+    <li><strong>Circadian amplitude weakens</strong> — melatonin output declines; clock rhythm flattens</li>
+    <li><strong>Circadian phase advances</strong> — older adults tend toward morning preference</li>
+    <li><strong>REM sleep decreases</strong>, but less dramatically than N3</li>
+  </ul>
+
+  <p>The loss of N3 in aging directly reduces growth hormone secretion, immune function, and glymphatic clearance — providing a biological mechanism by which aging increases Alzheimer's risk. Walker's hypothesis (2017) suggests this may create a vicious cycle: poor sleep → amyloid accumulation → amyloid disrupts sleep further → more amyloid → accelerating neurodegeneration.</p>
+</div>
+
+<div class="chapter-sep"></div>
+
+<!-- CHAPTER 11 -->
+<div class="chapter" id="ch11">
+  <div class="chapter-header">
+    <span class="chapter-number">CHAPTER ELEVEN</span>
+    <h2 class="chapter-title">Sleep <em>Optimization</em></h2>
+    <p class="chapter-lead">"Optimizing sleep is not about discipline — it is about understanding the biology well enough to work with it rather than against it."</p>
+  </div>
+
+  <h3>The Foundational Principles of Sleep Hygiene</h3>
+  <p>Sleep hygiene has become a cliché — but the underlying physiology is solid. Each recommendation targets a specific biological mechanism:</p>
+
+  <h4>1. Consistent Sleep Schedule — Anchoring the Circadian Clock</h4>
+  <p>Going to bed and waking at the same time every day (including weekends) synchronizes the SCN clock and maximizes the interaction between Process S and Process C at sleep onset. Irregular sleep timing (even by ±1 hour) has been shown to independently associate with metabolic dysfunction, poorer sleep quality, and cardiovascular markers. <strong>Wake time is the most powerful anchor</strong> — fixing your wake time even when you've slept poorly maintains circadian entrainment.</p>
+
+  <h4>2. Light Management — Engineering Your Circadian Environment</h4>
+  <ul>
+    <li><strong>Morning bright light</strong> (10,000+ lux, within 30 minutes of waking, 10–30 minutes): phase-advances the clock, boosts morning cortisol, enhances evening melatonin secretion, and improves sleep quality that night — particularly beneficial for evening chronotypes and older adults with weak circadian amplitude</li>
+    <li><strong>Evening light restriction</strong> (2–3 hours before bed): dim lights below 10 lux; use warm-spectrum (amber/red) lighting; use blue-light-blocking glasses if using screens (demonstrated to partially restore melatonin suppression)</li>
+    <li><strong>Dark sleeping environment</strong>: even low levels of light (sleeping with TV on, streetlight through curtains) penetrate closed eyelids and suppress melatonin, suppress N3, and increase cortisol secretion during sleep</li>
+  </ul>
+
+  <h4>3. Temperature — The Most Reliable Sleep Aid</h4>
+  <p>Core body temperature must drop approximately <strong>1–1.5°C</strong> to initiate and maintain sleep. This occurs through peripheral vasodilation — the hands, feet, and face radiate heat. Optimal bedroom temperature: <strong>65–68°F (18–20°C)</strong> for most adults. A warm bath or shower 1–2 hours before bed paradoxically improves sleep because it causes rapid peripheral vasodilation, accelerating core cooling. Warming the feet (socks, warm water bottles) vasodilates the periphery and has been shown to reduce sleep onset latency by up to 15 minutes.</p>
+
+  <h4>4. Caffeine — Understanding the Pharmacology</h4>
+  <p>Caffeine is an adenosine receptor antagonist — it blocks Process S sleepiness signaling without clearing the underlying adenosine. The <strong>half-life of caffeine is 5–7 hours</strong> (longer in women, older adults, oral contraceptive users). A 3 PM coffee means 50% of its caffeine remains at 9 PM, 25% at 2 AM. This residual caffeine suppresses SWA (slow-wave activity) by ~20% — measurably degrading N3 sleep quality even when total sleep time appears unaffected. Cutoff for most adults: before 1–2 PM.</p>
+
+  <h4>5. Alcohol — The Sleep Thief in Disguise</h4>
+  <p>Alcohol is the most commonly used sleep aid in the world and also one of the most disruptive to sleep quality. It has three key sleep-harming mechanisms:</p>
+  <ul>
+    <li><strong>REM suppression</strong>: alcohol suppresses REM, particularly in the first half of the night, fragmenting emotional processing and memory consolidation</li>
+    <li><strong>Rebound activation</strong>: as alcohol is metabolized (~3–5 hours after consumption), neural activity rebounds, causing fragmented, arousal-filled sleep in the second half of the night</li>
+    <li><strong>Upper airway relaxation</strong>: alcohol relaxes pharyngeal muscles, worsening or precipitating sleep apnea</li>
+  </ul>
+  <p>There is no "safe" amount of alcohol for sleep — even one drink reduces SWA by ~8% and REM by ~25% in controlled studies (Ebrahim et al., 2013).</p>
+
+  <h4>6. Exercise and Sleep</h4>
+  <p>Regular exercise is one of the most effective non-pharmacological interventions for sleep quality. Acute effects of a single bout of moderate aerobic exercise include: increased SWS, reduced sleep onset latency, longer total sleep time. The mechanism likely involves adenosine generation, core temperature regulation, and anxiolytic/antidepressant effects. Optimal timing: morning or afternoon; vigorous exercise within 2–3 hours of sleep can delay sleep onset in some individuals due to sympathetic activation — though this varies greatly by individual and exercise type.</p>
+
+  <h3>Pharmacological Sleep Aids</h3>
+  <table class="data-table">
+    <tr><th>Agent</th><th>Mechanism</th><th>Evidence Level</th><th>Concerns</th></tr>
+    <tr><td>Benzodiazepines (temazepam)</td><td>GABA-A agonism</td><td>Effective short-term</td><td>Suppress N3 and REM; tolerance; dependence; cognitive impairment next day</td></tr>
+    <tr><td>Z-drugs (zolpidem, eszopiclone)</td><td>GABA-A α1 subunit selectivity</td><td>Moderate</td><td>Complex behaviors (sleepwalking, sleep eating); rebound insomnia; cognitive impairment</td></tr>
+    <tr><td>Melatonin</td><td>MT1/MT2 receptor agonism (circadian phase-shifting)</td><td>Effective for circadian phase shifting, jet lag; modest for primary insomnia</td><td>Dose: 0.3–0.5mg is physiological; most OTC doses (5–10mg) are 10–20× supraphysiological</td></tr>
+    <tr><td>Suvorexant/Lemborexant</td><td>Dual orexin receptor antagonists (DORA)</td><td>Good evidence; approved FDA</td><td>Does not suppress N3 or REM; expensive; newer class</td></tr>
+    <tr><td>Doxepin (low dose)</td><td>Histamine H1 antagonism</td><td>FDA-approved for sleep maintenance insomnia</td><td>Next-day sedation at higher doses</td></tr>
+    <tr><td>Trazodone</td><td>Serotonin antagonist-reuptake inhibitor; H1 blockade</td><td>Widely used; limited RCT data</td><td>Does not suppress REM; priapism risk</td></tr>
+  </table>
+
+  <p><strong>CBT-I remains superior to all pharmacological agents</strong> in head-to-head trials for long-term outcomes in chronic insomnia — producing durable remission without the adverse effects and dependency risks of medications.</p>
+
+  <h3>Strategic Napping</h3>
+  <p>Napping is physiologically normal — many cultures practice post-lunch napping (siesta cultures). Evidence-based napping guidelines:</p>
+  <ul>
+    <li><strong>20-minute "NASA nap"</strong>: captures N1 and N2 sleep; avoids N3 (preventing sleep inertia); improves alertness by 54% and performance by 34% (Mednick et al.)</li>
+    <li><strong>90-minute nap</strong>: completes a full cycle including REM; maximizes benefits but requires recovery from sleep inertia</li>
+    <li><strong>Timing</strong>: the post-lunch circadian dip (1–3 PM) is the natural napping window; naps after 3–4 PM can interfere with nighttime sleep by partially clearing adenosine</li>
+  </ul>
+</div>
+
+<div class="chapter-sep"></div>
+
+<!-- CHAPTER 12 -->
+<div class="chapter" id="ch12">
+  <div class="chapter-header">
+    <span class="chapter-number">CHAPTER TWELVE</span>
+    <h2 class="chapter-title">Frontiers & the <em>Future of Sleep Science</em></h2>
+    <p class="chapter-lead">"The golden age of sleep science is arguably now — with tools that allow researchers to read, modulate, and even 'teach' the sleeping brain in real time."</p>
+  </div>
+
+  <h3>Targeted Memory Reactivation (TMR)</h3>
+  <p>Researchers can now selectively amplify consolidation of specific memories during sleep using <strong>Targeted Memory Reactivation (TMR)</strong>. The method: a specific cue (smell, sound) is paired with learning during wakefulness; the same cue is replayed during N3 sleep. This reactivates the specific memory trace, boosting its consolidation. TMR has been used to enhance foreign language vocabulary retention, improve motor skills, reduce fear memories (Hupbach et al.; Hauner et al., 2013), and potentially modify implicit biases. Clinical applications for PTSD and phobias are in early trial phases.</p>
+
+  <h3>Transcranial Brain Stimulation During Sleep</h3>
+  <p><strong>Slow oscillation stimulation (SO-tDCS)</strong> — applying gentle oscillatory electrical stimulation at 0.75 Hz during NREM sleep — has been shown to enhance slow wave amplitude and improve declarative memory consolidation in human subjects (Marshall et al., 2006). More recent work by Ladenbauer and colleagues uses transcranial alternating current stimulation (tACS) to boost sleep spindles. These findings suggest sleep quality and function may be actively improvable through non-invasive neurostimulation — with profound implications for memory enhancement, aging, and neurological rehabilitation.</p>
+
+  <h3>Optogenetics and Circuit-Level Sleep Control</h3>
+  <p>Optogenetic techniques (using light-sensitive proteins to activate or silence specific neural populations in transgenic animals) have allowed researchers to turn sleep on and off with unprecedented precision. Karl Deisseroth's group and others have used optogenetics to demonstrate that activation of the VLPO alone is sufficient to produce full sleep and that silencing of specific hypothalamic circuits instantly wakes animals from NREM or REM sleep. This circuit-level control has identified the specific neurons and projections responsible for each sleep stage.</p>
+
+  <h3>Glymphatic Targeting for Alzheimer's Prevention</h3>
+  <p>The discovery of the glymphatic system has opened a new therapeutic frontier. Current research focuses on:</p>
+  <ul>
+    <li>Enhancing glymphatic flow through N3 sleep optimization in at-risk populations</li>
+    <li>Norepinephrine antagonists (given during sleep) that may enhance glymphatic clearance</li>
+    <li>Aquaporin-4 (AQP4) — the astrocytic water channel that drives CSF flow — as a drug target</li>
+    <li>Body position: Nedergaard's group showed glymphatic flow is greatest in the lateral sleeping position, potentially explaining why many animals sleep on their sides</li>
+  </ul>
+
+  <h3>Genetic and Personalized Sleep Medicine</h3>
+  <p>Genome-wide association studies (GWAS) have now identified hundreds of genetic variants associated with sleep duration, chronotype, insomnia, restless legs syndrome, and narcolepsy. The field is moving toward <strong>precision sleep medicine</strong> — matching treatment to individual genetic, physiological, and behavioral profiles. The <em>PER3</em> gene, for example, has a length polymorphism (4-repeat vs. 5-repeat) that predicts differential cognitive vulnerability to sleep deprivation and differential slow-wave sleep rebound — the first validated genetic biomarker of individual sleep loss resilience.</p>
+
+  <h3>Consumer Sleep Technology — Promise and Peril</h3>
+  <p>Wearable sleep tracking devices (Fitbit, Oura Ring, Apple Watch, Whoop) have democratized sleep data but face important limitations: consumer devices estimate sleep stages using actigraphy (movement) and heart rate, which has 60–70% agreement with polysomnography for stage classification — acceptable for population research but insufficiently precise for clinical decisions. The rise of <strong>"orthosomnia"</strong> — sleep anxiety generated by excessive focus on sleep tracking data — is a recognized iatrogenic consequence (Baron et al., 2017).</p>
+
+  <h3>The Social and Structural Dimensions of Sleep</h3>
+  <p>Sleep science has increasingly revealed that sleep is not only a biological issue but a <strong>social justice issue</strong>. Research shows:</p>
+  <ul>
+    <li>Sleep duration and quality are strongly inversely correlated with socioeconomic status — poverty causes worse sleep through noise, light pollution, crowding, stress, and irregular work schedules</li>
+    <li>Racial disparities in sleep are large and well-documented in US data — Black and Hispanic Americans sleep significantly fewer hours and have higher rates of sleep disorders than White Americans, contributing to racial health disparities</li>
+    <li>Shift work — disproportionately performed by lower-income workers — imposes a severe circadian health penalty: significantly increased rates of cancer, metabolic syndrome, cardiovascular disease, and mental illness</li>
+    <li>Long work hours cultures (Japan, South Korea — cultures with names for overwork-related death: <em>karoshi</em>, <em>gwarosa</em>) show population-level sleep deprivation with measurable economic and health costs</li>
+  </ul>
+
+  <div class="pull-quote">"Every major disease and disorder that is killing us in the developed world has a causal link to sleep deficiency. We know that. We now need to act on it." — Matthew Walker, <em>Why We Sleep</em>, 2017</div>
+
+  <h3>Open Questions in Sleep Science</h3>
+  <p>Despite a century of sleep research, fundamental questions remain unanswered:</p>
+  <ul>
+    <li><strong>The consciousness of sleep</strong>: What determines dream phenomenology? Why does the sleeping brain generate subjective experience at all?</li>
+    <li><strong>Local sleep</strong>: Sleep can be local — individual cortical columns can have sleep-like slow oscillations while neighboring columns are awake. What orchestrates local vs. global sleep?</li>
+    <li><strong>Minimum sleep</strong>: A handful of individuals claim to function on 4–5 hours without ill effect (BHLHE41 "short-sleep" gene mutation). What physiological adaptations allow this?</li>
+    <li><strong>Sleep in lower organisms</strong>: Is hydra truly asleep? What is the minimal neural substrate sufficient for functional sleep?</li>
+    <li><strong>The theory of dreaming</strong>: Despite decades of neuroscientific work, no unified theory of why dreaming exists commands consensus</li>
+    <li><strong>Aging reversal</strong>: Can we restore the N3 slow-wave sleep lost with aging through targeted neurostimulation? And will doing so actually slow neurodegeneration?</li>
+  </ul>
+
+  <div class="callout gold">
+    <span class="callout-label">Closing Reflection</span>
+    <p>We spend approximately one-third of our lives asleep — around 25 years for a 75-year lifespan. For millennia, this seemed like a passive, mysterious absence from living. Modern neuroscience has revealed it to be the opposite: sleep is perhaps the single most biologically active, complex, and consequential period of existence. Every hour of quality sleep is an investment in memory, immunity, emotional health, metabolic integrity, cardiovascular protection, and the long-term structural health of the brain. Understanding sleep is, in the deepest sense, understanding what it means to be a living, thinking, feeling creature.</p>
+  </div>
+
+  <div class="divider"><span>◐</span></div>
+
+  <h3>Essential References and Further Reading</h3>
+  <ul>
+    <li>Walker, M. (2017). <em>Why We Sleep</em>. Scribner.</li>
+    <li>Hobson, J.A. (1988). <em>The Dreaming Brain</em>. Basic Books.</li>
+    <li>Dement, W. & Vaughan, C. (1999). <em>The Promise of Sleep</em>. Dell.</li>
+    <li>Borbély, A. (1982). "A two process model of sleep regulation." <em>Human Neurobiology</em>, 1(3):195–204.</li>
+    <li>Tononi, G. & Cirelli, C. (2014). "Sleep and the price of plasticity." <em>Neuron</em>, 81(1):12–34.</li>
+    <li>Nedergaard, M. et al. (2013). "Sleep drives metabolite clearance from the adult brain." <em>Science</em>, 342(6156):373–377.</li>
+    <li>Aserinsky, E. & Kleitman, N. (1953). "Regularly occurring periods of eye motility, and concomitant phenomena, during sleep." <em>Science</em>, 118(3062):273–274.</li>
+    <li>Saper, C.B. et al. (2001). "Hypothalamic regulation of sleep and circadian rhythms." <em>Nature</em>, 437(7063):1257–1263.</li>
+    <li>Hall, Rosbash & Young (1984–1998). Molecular mechanisms of circadian rhythms. [Nobel Prize 2017]</li>
+    <li>Stickgold, R. & Walker, M.P. (2007). "Sleep-dependent memory consolidation." <em>Nature Neuroscience</em>, 10(5):535–538.</li>
+  </ul>
+</div>
+
+<footer class="footer">
+  <div>◐ THE COMPLETE SCIENCE OF SLEEP</div>
+  <div style="margin-top:0.5rem">12 Chapters · Compiled from a century of neuroscience research</div>
+  <div style="margin-top:0.5rem; opacity:0.5">Content synthesized from published scientific literature</div>
+</footer>
+
+<script>
+  // Scroll progress bar
+  window.addEventListener('scroll', () => {
+    const h = document.documentElement;
+    const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+    document.getElementById('progressBar').style.width = pct + '%';
+
+    // Show nav after scrolling past cover
+    const nav = document.getElementById('navBar');
+    if (h.scrollTop > window.innerHeight * 0.8) nav.classList.add('visible');
+    else nav.classList.remove('visible');
+  });
+
+  // Smooth scroll to chapter
+  function scrollTo(id) {
+    document.getElementById(id).scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  // Intersection observer for chapter animations
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.05 });
+
+  document.querySelectorAll('.chapter').forEach(c => observer.observe(c));
+</script>
+</body>
+</html>
